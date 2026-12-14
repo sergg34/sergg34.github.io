@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergi López · AI automation &amp; data</title>
+<meta name="description" content="Sergi López builds AI automation: a hub orchestrating Claude Code, a Sheets model and a job assistant with a truthfulness guard. Balaguer (Lleida).">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#0f172a">
+<link rel="canonical" href="https://sergg34.github.io/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23f8fafc' letter-spacing='-1'%3ESL%3C/text%3E%3Ccircle cx='50' cy='16' r='4' fill='%2322c55e'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sergi López">
+<meta property="og:title" content="Sergi López · AI automation &amp; data">
+<meta property="og:description" content="Sergi López builds AI automation: a hub orchestrating Claude Code, a Sheets model and a job assistant with a truthfulness guard. Balaguer (Lleida).">
+<meta property="og:url" content="https://sergg34.github.io/">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<!-- HUECO: og:image (derivada del logo, 1200x630) cuando el cliente la entregue o se genere en la fase de entrega. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sergi López Martínez",
+  "url": "https://sergg34.github.io/",
+  "email": "mailto:sergilm8303@gmail.com",
+  "jobTitle": "AI automation & data",
+  "address": { "@type": "PostalAddress", "addressLocality": "Balaguer", "addressRegion": "Lleida", "addressCountry": "ES" },
+  "alumniOf": "Universitat de Lleida",
+  "knowsLanguage": ["ca", "es", "en"],
+  "sameAs": ["https://www.linkedin.com/in/sergilm", "https://github.com/sergg34"]
+}
+</script>
+<style>
+:root{
+  --bg:#f8fafc; --surface:#fff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
+  --green:#22c55e; --green-ink:#15803d; --dark:#0f172a; --dark-2:#111c33; --dark-line:#24324d; --dark-muted:#cbd5e1;
+  --ease:cubic-bezier(0.23,1,0.32,1);
+  --font-text:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-head:"Iowan Old Style","Palatino Linotype",Palatino,Charter,Georgia,serif;
+  --r:12px; --edge:clamp(20px,5vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--font-text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:var(--edge)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:8px;z-index:100;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--green-ink);outline-offset:3px;border-radius:6px}
+.on-dark :focus-visible,.site-footer :focus-visible{outline-color:var(--green)}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:#f8fafc;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;min-width:44px;min-height:44px;margin-right:auto}
+.brand svg{width:40px;height:40px;border-radius:10px}
+.nav{display:none;gap:4px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--muted);font-size:.9375rem;border-radius:8px;transition:color 160ms var(--ease)}
+.langs{display:flex}
+.langs button{min-width:44px;min-height:44px;border:0;background:none;font:600 .8125rem var(--font-text);letter-spacing:.04em;color:var(--muted);cursor:pointer;border-radius:8px;transition:color 160ms var(--ease),background-color 160ms var(--ease)}
+.langs button[aria-pressed="true"]{color:var(--ink);background:var(--line)}
+
+/* Buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:600 1rem var(--font-text);text-decoration:none;cursor:pointer;transition:transform 160ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:.9375rem}
+.btn.ghost{background:transparent;color:var(--ink)}
+.on-dark .btn,.btn.accent{background:var(--green);border-color:var(--green);color:var(--ink)}
+.on-dark .btn.ghost{background:transparent;color:#fff;border-color:#475569}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(50% + 14px)/0 1.5px no-repeat;transition:background-size 240ms var(--ease)}
+.link.u{background-size:100% 1.5px}
+@media (hover:hover) and (pointer:fine){
+  .nav a:hover{color:var(--ink)}
+  .langs button:hover{color:var(--ink)}
+  .btn:hover{background:#1e293b;border-color:#1e293b}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .on-dark .btn:hover,.btn.accent:hover{background:#4ade80;border-color:#4ade80}
+  .on-dark .btn.ghost:hover{background:#1e293b;border-color:#94a3b8}
+  .link:hover{background-size:100% 1.5px}
+  .card-link:hover{transform:translateY(-2px);border-color:var(--ink)}
+}
+
+/* Type */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8125rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.on-dark .eyebrow{color:var(--green)}
+h1,h2,h3{font-family:var(--font-head);font-weight:600;letter-spacing:-.015em;line-height:1.08}
+h1{font-size:clamp(2.25rem,6.2vw,4.75rem);max-width:19ch;text-wrap:balance}
+h2{font-size:clamp(1.875rem,4.4vw,3.25rem);max-width:20ch;text-wrap:balance}
+h3{font-size:1.375rem;line-height:1.2}
+.lead{font-size:clamp(1.0625rem,1.6vw,1.3125rem);line-height:1.55;color:var(--muted);max-width:56ch}
+.on-dark .lead{color:var(--dark-muted)}
+.muted{color:var(--muted)}
+.on-dark .muted{color:var(--dark-muted)}
+
+/* Sections */
+section{padding-block:clamp(72px,10vw,136px)}
+.hero{padding-block:clamp(48px,8vw,104px) clamp(56px,8vw,96px);min-height:calc(100svh - 64px);display:flex;align-items:center}
+.hero .wrap{display:grid;gap:clamp(36px,5vw,64px)}
+.hero-copy{display:grid;gap:24px;justify-items:start}
+.actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:8px}
+.actions .btn{width:100%}
+.proofs{display:grid;gap:16px}
+.card-link{display:grid;gap:8px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;transition:transform 220ms var(--ease),border-color 220ms var(--ease)}
+.card-link:active{transform:scale(.98)}
+.card-link .t{font-family:var(--font-head);font-size:1.375rem;font-weight:600;line-height:1.2}
+.card-link .d{color:var(--muted);font-size:.9375rem;line-height:1.55}
+.card-link .n{font-size:.8125rem;font-weight:600;color:var(--green-ink);letter-spacing:.06em}
+.offer{display:grid;gap:0;border-top:1px solid var(--line)}
+.offer li{padding:14px 0;border-bottom:1px solid var(--line);font-size:.9375rem;color:var(--muted);display:flex;gap:12px}
+.offer li::before{content:"";flex:none;width:6px;height:6px;margin-top:.7em;border-radius:50%;background:var(--green)}
+
+.enter{animation:rise 720ms var(--ease) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes rise{from{transform:translateY(10px)}}
+
+.split{display:grid;gap:48px}
+.head{display:grid;gap:20px;justify-items:start}
+.on-dark{background:var(--dark);color:#f8fafc}
+
+/* Hub */
+.big{display:grid;gap:32px;margin-block:8px}
+.big .num{font-family:var(--font-head);font-weight:600;font-size:clamp(4.5rem,13vw,9rem);line-height:.9;letter-spacing:-.04em;color:var(--green);font-variant-numeric:tabular-nums}
+.big p{color:var(--dark-muted);max-width:34ch;margin-top:12px}
+.cols{display:grid;gap:36px;margin-top:clamp(48px,7vw,88px);padding-top:clamp(36px,5vw,56px);border-top:1px solid var(--dark-line)}
+.cols h3{margin-bottom:12px}
+.cols p{color:var(--dark-muted)}
+.checks{display:grid;gap:10px;margin-top:16px}
+.checks li{display:flex;gap:10px;align-items:flex-start;color:#f1f5f9}
+.ck{flex:none;width:20px;height:20px;margin-top:2px;color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips li{padding:6px 12px;border:1px solid var(--dark-line);border-radius:999px;font-size:.8125rem;color:var(--dark-muted)}
+.proof-line{margin-top:clamp(32px,5vw,56px);display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;color:#f1f5f9}
+.panel{background:var(--dark-2);border:1px solid var(--dark-line);border-radius:16px;overflow:hidden;align-self:start}
+.panel-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--dark-line);font-size:.8125rem;color:var(--dark-muted)}
+.panel-bar i{width:9px;height:9px;border-radius:50%;background:#334155}
+.panel-bar b{margin-left:8px;font-weight:600;color:#f1f5f9}
+.phases li{display:flex;align-items:center;gap:14px;padding:18px;border-bottom:1px solid var(--dark-line)}
+.phases li:last-child{border-bottom:0}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #475569}
+.dot.ok{background:var(--green);border-color:var(--green);color:var(--ink)}
+.dot.ok svg{width:13px;height:13px}
+.dot.run{border-color:var(--green);position:relative}
+.dot.run::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.phases .name{flex:1;font-weight:600}
+.phases .st{font-size:.8125rem;color:var(--dark-muted)}
+
+/* Sheet */
+.light-2{background:var(--surface);border-block:1px solid var(--line)}
+.kpis{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+.kpi{padding:22px 24px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.kpi:last-child{border-bottom:0}
+.kpi b{font-family:var(--font-head);font-size:2.25rem;font-weight:600;line-height:1;letter-spacing:-.02em}
+.kpi span{font-size:.9375rem;color:var(--muted)}
+.zbar{padding:22px 24px;border-top:1px solid var(--line);background:var(--surface)}
+.track{position:relative;height:8px;border-radius:99px;background:var(--line);margin:34px 0 10px}
+.track .val{position:absolute;inset:0 auto 0 0;width:59%;border-radius:99px;background:var(--ink)}
+.track .thr{position:absolute;left:66.7%;top:-8px;bottom:-8px;width:2px;background:var(--green-ink)}
+.track .tag{position:absolute;top:-30px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.track .tag.a{left:59%;transform:translateX(-100%);padding-right:8px}
+.track .tag.b{left:66.7%;padding-left:8px;color:var(--green-ink)}
+.scale{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
+.steps{display:grid;gap:20px;counter-reset:s;margin-top:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;color:var(--muted)}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:.8125rem;font-weight:600;color:var(--ink)}
+.note{padding:22px 24px;border-left:4px solid var(--green);background:var(--bg);border-radius:0 var(--r) var(--r) 0;font-size:1.0625rem}
+.tags{font-size:.875rem;color:var(--muted)}
+.sheet-grid{display:grid;gap:40px}
+
+/* JobHunter */
+.alert{border:1px solid #fecaca;background:#fff;border-radius:16px;padding:24px;display:grid;gap:10px;box-shadow:0 1px 0 rgba(15,23,42,.04)}
+.alert .ic{width:36px;height:36px;border-radius:10px;background:#fee2e2;color:#b91c1c;display:grid;place-items:center;font-weight:700}
+.alert .t{font-family:var(--font-head);font-size:1.375rem;font-weight:600}
+.alert .d{color:var(--muted)}
+.stat{display:flex;align-items:baseline;gap:12px;margin-top:8px}
+.stat b{font-family:var(--font-head);font-size:3.5rem;line-height:1;font-weight:600;letter-spacing:-.03em}
+.stat span{color:var(--muted)}
+.list{display:grid;gap:14px;margin-top:4px}
+.list li{display:flex;gap:12px;color:var(--muted)}
+.list li::before{content:"";flex:none;width:6px;height:6px;margin-top:.7em;border-radius:50%;background:var(--green)}
+.two{display:grid;gap:28px}
+.two h3{margin-bottom:8px}
+.two p{color:var(--muted)}
+
+/* More */
+.tiles{display:grid;gap:16px;margin-top:clamp(36px,5vw,56px)}
+.tile{display:grid;gap:12px;align-content:start;padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.tile h3{font-size:1.25rem}
+.tile p{color:var(--muted);font-size:.9375rem}
+
+/* About */
+.about{display:grid;gap:56px}
+.about h3{margin-bottom:16px;font-size:1.25rem}
+.about .block{display:grid;gap:8px;padding-block:16px;border-top:1px solid var(--line)}
+.about .block b{font-weight:600}
+.about .block span{color:var(--muted);font-size:.9375rem}
+.skills{display:grid;gap:0}
+.skills li{padding:16px 0;border-top:1px solid var(--line);color:var(--muted)}
+.ics{display:flex;gap:10px;margin-bottom:8px}
+.ics img{width:24px;height:24px;object-fit:contain}
+.chips.icons li{display:inline-flex;align-items:center;gap:8px;color:#f1f5f9}
+.chips.icons img{width:18px;height:18px;object-fit:contain}
+.panel-checks{margin:0;padding:18px;border-top:1px solid var(--dark-line)}
+
+/* Contact */
+.contact{background:var(--dark);color:#f8fafc;text-align:left}
+.contact .wrap{display:grid;gap:28px;justify-items:start}
+.contact h2{font-size:clamp(2.5rem,8vw,6rem);max-width:12ch}
+.contact .actions .btn{width:auto}
+.contact .mail{font-size:1.125rem;color:#f1f5f9;word-break:break-word}
+.site-footer{background:var(--dark);color:var(--dark-muted);padding-block:28px;border-top:1px solid var(--dark-line);font-size:.875rem}
+
+@media (max-width:767px){
+  .actions .btn{width:100%}
+  .contact .actions .btn{width:100%}
+}
+@media (min-width:768px){
+  .nav{display:flex}
+  .actions .btn{width:auto}
+  .proofs{grid-template-columns:repeat(3,1fr)}
+  .big{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:repeat(3,1fr);gap:40px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(odd){border-right:1px solid var(--line)}
+  .kpi:nth-last-child(1){grid-column:1/-1;border-right:0}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  .two{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr 1fr;gap:72px}
+}
+@media (min-width:1280px){
+  .split{grid-template-columns:1.05fr .95fr;gap:88px;align-items:start}
+  .sheet-grid{grid-template-columns:1fr 1fr;gap:88px;align-items:start}
+  .hero .wrap{gap:72px}
+  .jh-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:88px;align-items:start}
+}
+.jh-grid{display:grid;gap:40px}
+@media (min-width:768px) and (max-width:1279px){.jh-grid{gap:48px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .enter{animation:none}
+  .dot.run::after{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ck" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="SL · Sergi López">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0f172a"/><text x="32" y="41" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#f8fafc" letter-spacing="-1">SL</text><circle cx="50" cy="16" r="4" fill="#22c55e"/></svg>
+    </a>
+    <nav class="nav" aria-label="Main" data-i18n-aria="aria.main">
+      <a href="#hub" data-i18n="nav.hub">Operations Hub</a>
+      <a href="#hoja" data-i18n="nav.sheet">Sheet</a>
+      <a href="#jobhunter" data-i18n="nav.jobhunter">JobHunter</a>
+      <a href="#sobre-mi" data-i18n="nav.about">About</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language" data-i18n-aria="aria.lang">
+      <button type="button" data-lang="ca" lang="ca" title="Català" aria-pressed="false">CA</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
+      <button type="button" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
+    </div>
+    <a class="btn sm" href="mailto:sergilm8303@gmail.com" data-i18n="nav.cta">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" data-enter>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow enter" style="--i:0" data-i18n="hero.eyebrow">AI automation &amp; data</p>
+      <h1 class="enter" style="--i:1" data-i18n="hero.h1">I design and build systems that automate real work with AI and data.</h1>
+      <p class="lead enter" style="--i:2" data-i18n="hero.sub">Sergi López Martínez. Balaguer (Lleida). On-site, hybrid or remote. Three projects show how I work.</p>
+      <div class="actions enter" style="--i:3">
+        <a class="btn" href="mailto:sergilm8303@gmail.com" data-i18n="hero.cta">Contact</a>
+        <a class="link" href="#hub" data-i18n="hero.cta2">See the projects</a>
+      </div>
+      <!-- Enlaces secundarios LinkedIn y GitHub: van en Contacto, como fija copy.md (texto aprobado, posterior a structure.md). En el hero solo hay dos acciones: Contactar y Ver los proyectos. -->
+      <!-- HUECO: botón «Descargar CV» (cv.pdf público, sin teléfono). No se muestra hasta que el archivo exista; así no hay enlace roto. -->
+    </div>
+    <div class="proofs enter" style="--i:4">
+      <a class="card-link" href="#hub">
+        <span class="n">01</span>
+        <span class="t" data-i18n="proof.1.t">Operations Hub</span>
+        <span class="d" data-i18n="proof.1.d">Orchestrates Claude Code from client to versioned delivery. 38 services, 69 tests.</span>
+      </a>
+      <a class="card-link" href="#hoja">
+        <span class="n">02</span>
+        <span class="t" data-i18n="proof.2.t">Automated spreadsheet</span>
+        <span class="d" data-i18n="proof.2.d">Google Sheets + Apps Script, runs every day at 8:00. 44 settled entries, honest statistics.</span>
+      </a>
+      <a class="card-link" href="#jobhunter">
+        <span class="n">03</span>
+        <span class="t" data-i18n="proof.3.t">JobHunter AI</span>
+        <span class="d" data-i18n="proof.3.d">Job-search assistant with a truthfulness guard. 46 tests.</span>
+      </a>
+    </div>
+    <ul class="offer enter" style="--i:5">
+      <li data-i18n="offer.1">AI process automation: Claude Code, agents, Skills.</li>
+      <li data-i18n="offer.2">Automated spreadsheets and data analysis.</li>
+      <li data-i18n="offer.3">Internal web tools (Next.js, FastAPI) with tests.</li>
+      <li data-i18n="offer.4">Digital design and UI, so the tools are easy to understand.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="hub" class="on-dark">
+  <div class="wrap">
+    <div class="split">
+      <div class="head">
+        <p class="eyebrow">01 · Operations Hub</p>
+        <h2 data-i18n="hub.h2">Digital Skills Architecture – Operations Hub</h2>
+        <p class="lead" data-i18n="hub.lead">A local operations centre that runs a digital-services business with Claude Code.</p>
+        <p class="muted" data-i18n="hub.p1">It orchestrates Claude Code through one chain: clients → projects → services → phased execution → real checks → approval → versioned delivery.</p>
+      </div>
+      <!-- HUECO: captura real del Hub. Mientras tanto, fragmento HTML en vivo con las fases de una ejecución. El repositorio es privado: no hay enlace a GitHub. -->
+      <div class="panel" role="group" aria-label="Operations Hub" data-i18n-aria="aria.hub">
+        <div class="panel-bar"><i></i><i></i><i></i><b>web / landing-page</b></div>
+        <ol class="phases">
+          <li><span class="dot ok"><svg aria-hidden="true"><use href="#ck"/></svg></span><span class="name" data-i18n="ph.1">Briefing</span><span class="st" data-i18n="ph.ok">Approved</span></li>
+          <li><span class="dot ok"><svg aria-hidden="true"><use href="#ck"/></svg></span><span class="name" data-i18n="ph.2">Structure and copy</span><span class="st" data-i18n="ph.ok">Approved</span></li>
+          <li><span class="dot run"></span><span class="name" data-i18n="ph.3">Design and build</span><span class="st" data-i18n="ph.run">Running</span></li>
+          <li><span class="dot"></span><span class="name" data-i18n="ph.4">Delivery</span><span class="st" data-i18n="ph.wait">Waiting</span></li>
+        </ol>
+        <ul class="checks panel-checks">
+          <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg><span data-i18n="hub.check.1">Valid HTML</span></li>
+          <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg><span data-i18n="hub.check.2">Playwright tests</span></li>
+          <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg><span data-i18n="hub.check.3">Accessibility with axe</span></li>
+          <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg><span data-i18n="hub.check.4">Lighthouse ≥ 90</span></li>
+          <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg><span data-i18n="hub.check.5">Screenshots at 3 sizes, no horizontal scroll</span></li>
+          <li><svg class="ck" aria-hidden="true"><use href="#ck"/></svg><span data-i18n="hub.check.6">Review by another Claude session</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cols" style="margin-top:clamp(48px,7vw,88px)">
+      <div class="big" style="grid-column:1/-1;margin:0">
+        <div><div class="num" data-count="38">38</div><p data-i18n="hub.big1.l">services defined in YAML: web, data, design, marketing, integrations, quality, operations. Adding a service means adding a folder.</p></div>
+        <div><div class="num" data-count="69">69</div><p data-i18n="hub.big2.l">unit tests, plus end-to-end tests with Playwright and ESLint boundaries between modules.</p></div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3 data-i18n="hub.skills.h3">Skills with slots</h3>
+        <p data-i18n="hub.skills.p">Skills such as brand.style, copy.write and qa.review fill named slots. Each one is switched on with a button, per run.</p>
+      </div>
+      <div>
+        <h3 data-i18n="hub.checks.h3">Checks that actually run</h3>
+        <p data-i18n="hub.checks.p">Every task has to pass before it moves on.</p>
+      </div>
+      <div>
+        <h3 data-i18n="hub.control.h3">Human control</h3>
+        <p data-i18n="hub.control.p">Approvals per phase, immutable deliveries (v1, v2…), quotes as PDF, finances per project and service, daily backups.</p>
+      </div>
+    </div>
+
+    <div class="cols" style="margin-top:0;border-top:0;padding-top:0">
+      <div style="grid-column:1/-1">
+        <h3 data-i18n="hub.stack.h3">Stack</h3>
+        <p data-i18n="hub.stack.p">Next.js 16, React 19, TypeScript, SQLite (better-sqlite3 + Drizzle), a Node worker that launches the Claude Code CLI, Playwright, axe-core, Lighthouse, html-validate, Zod.</p>
+        <!-- Iconos reales del kit para las herramientas con icono disponible; SQLite, React y el resto del stack quedan solo en texto (no se dibujan imitaciones). -->
+        <ul class="chips icons">
+          <li><img src="assets/icons/claude-code.svg" alt="" width="18" height="18" loading="lazy">Claude Code</li>
+          <li><img src="assets/icons/nextjs.svg" alt="" width="18" height="18" loading="lazy">Next.js</li>
+          <li><img src="assets/icons/typescript.svg" alt="" width="18" height="18" loading="lazy">TypeScript</li>
+          <li><img src="assets/icons/playwright.svg" alt="" width="18" height="18" loading="lazy">Playwright</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="proof-line">
+      <p data-i18n="hub.proof">This portfolio was built with the Hub, using its landing-page service.</p>
+      <a class="link" href="mailto:sergilm8303@gmail.com?subject=Operations%20Hub%20demo" data-i18n="hub.link">Ask me for a demo</a>
+    </div>
+    <p class="muted" style="margin-top:8px;font-size:.875rem" data-i18n="hub.private">The repository is private.</p>
+  </div>
+</section>
+
+<section id="hoja" class="light-2">
+  <div class="wrap sheet-grid">
+    <div class="head">
+      <p class="eyebrow">02 · Google Sheets</p>
+      <h2 data-i18n="sheet.h2">An odds-market model that runs itself every morning</h2>
+      <p class="lead" data-i18n="sheet.lead">Google Sheets and Apps Script, not Excel. It looks for market inefficiencies and tracks results in simulated units, with no real money.</p>
+      <h3 style="margin-top:16px" data-i18n="sheet.how.h3">How it works</h3>
+      <ol class="steps">
+        <li><span data-i18n="sheet.how.1">A daily trigger at 8:00 (Europe/Madrid) runs the Apps Script. No AI at runtime: arithmetic and statistics.</span></li>
+        <li><span data-i18n="sheet.how.2">Data from The Odds API v4, free plan, 500 credits a month. It checks the free events endpoint first and asks for odds only when there are matches: about 16–18 credits a day, with a reserve to settle results.</span></li>
+        <li><span data-i18n="sheet.how.3">It removes the margin from the reference house (multiplicative devig, Pinnacle) to get a fair probability. It logs an entry when another house pays above it: expected value ≥ 2 %. An alternative reference by consensus of houses needs ≥ 5 %.</span></li>
+        <li><span data-i18n="sheet.how.4">Size by fractional Kelly (¼) with caps. Automatic settlement with the final score; voids, postponements and manual review never invent a result.</span></li>
+        <li><span data-i18n="sheet.how.5">Tabs: entry log (24 columns, protected), DASHBOARD with KPIs and filterable charts, HISTORY &amp; ANALYSIS, CONFIG with every parameter, LOG. Provider-independent through adapters.</span></li>
+      </ol>
+    </div>
+    <div class="head" style="gap:28px">
+      <!-- HUECO: captura real de la hoja. Mientras tanto, tarjeta de KPIs en HTML con solo las cifras reales del brief. -->
+      <div style="width:100%">
+        <h3 style="margin-bottom:16px" data-i18n="sheet.res.h3">Results, 19 Nov – 4 Dec 2026 (simulated)</h3>
+        <div class="kpis">
+          <div class="kpi"><b>44</b><span data-i18n="sheet.kpi.1">settled entries</span></div>
+          <div class="kpi"><b>27 u</b><span data-i18n="sheet.kpi.2">simulated units</span></div>
+          <div class="kpi"><b data-i18n="kpi.v3">+9.28 u</b><span data-i18n="sheet.kpi.3">result</span></div>
+          <div class="kpi"><b data-i18n="kpi.v4">+0.93 u</b><span data-i18n="sheet.kpi.4">expected by the model</span></div>
+          <div class="kpi" style="padding:0">
+            <div class="zbar" style="border:0;width:100%">
+              <b style="font-family:var(--font-head);font-size:2.25rem;font-weight:600;line-height:1" data-i18n="kpi.z">z = 1.77</b>
+              <div class="track" role="img" aria-label="z = 1.77 / 2" data-i18n-aria="aria.z">
+                <div class="val"></div><div class="thr"></div>
+                <span class="tag a" data-i18n="z.tag">1.77</span><span class="tag b">2</span>
+              </div>
+              <div class="scale" aria-hidden="true"><span>0</span><span>3</span></div>
+              <p style="margin-top:12px;font-size:.9375rem;color:var(--muted)" data-i18n="sheet.kpi.5">z = 1.77, below 2: not significant</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note" data-i18n="sheet.honest">It works technically. 44 samples do not prove an edge. The result beat what the model expected, and I treat that as luck until the data says otherwise. Next step: measure CLV.</p>
+      <div>
+        <h3 style="margin-bottom:8px;font-size:1.125rem" data-i18n="sheet.val.h3">Statistical validation</h3>
+        <p class="muted" data-i18n="sheet.val.p">ROI and yield, calibration z-test, edge z-test, Brier score, tables by probability and odds band.</p>
+        <p class="tags" style="margin-top:12px" data-i18n="sheet.tags">Google Sheets · Apps Script · Statistics</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jobhunter">
+  <div class="wrap jh-grid">
+    <div class="head">
+      <p class="eyebrow">03 · JobHunter AI</p>
+      <h2 data-i18n="jh.h2">JobHunter AI</h2>
+      <p class="lead" data-i18n="jh.lead">A local job-search assistant that never lets a CV claim what your profile does not.</p>
+      <!-- HUECO: captura real de JobHunter. Mientras tanto, aviso en vivo del guardián de veracidad, sin datos de perfil inventados. -->
+      <div class="alert" role="group" aria-label="JobHunter AI" data-i18n-aria="aria.jh" style="width:100%;margin-top:12px">
+        <span class="ic" aria-hidden="true">!</span>
+        <p class="t" data-i18n="jh.ui.t">Download blocked</p>
+        <p class="d" data-i18n="jh.ui.d">The text contains a figure, a tool or a degree that is not in the profile. Edit it or add it to the profile first.</p>
+      </div>
+    </div>
+    <div class="head" style="gap:28px">
+      <ul class="list">
+        <li data-i18n="jh.1">Imports offers from LinkedIn (text, URL or email alerts), InfoJobs, Adzuna and Remotive, without duplicates.</li>
+        <li data-i18n="jh.2">Screens first without AI (level, location, distance with OpenStreetMap). Then Claude analyses what is left, and its output is JSON validated by a schema. A fixed, documented formula computes the three scores.</li>
+        <li data-i18n="jh.3">Generates CVs and cover letters as ATS-friendly PDF and DOCX.</li>
+      </ul>
+      <div class="two">
+        <div><h3 data-i18n="jh.guard.h3">Truthfulness guard</h3><p data-i18n="jh.guard.p">It blocks the download if the text contains figures, tools or degrees that are not in the profile.</p></div>
+        <div><h3 data-i18n="jh.priv.h3">Privacy</h3><p data-i18n="jh.priv.p">It never sends name, email or phone to the AI. Credentials live in the Windows Credential Manager.</p></div>
+      </div>
+      <div class="stat"><b>46</b><span data-i18n="jh.stat.l">tests</span></div>
+      <p class="tags">Python 3.12 · FastAPI · Jinja2 · SQLAlchemy 2 + Alembic · SQLite</p>
+    </div>
+  </div>
+</section>
+
+<section id="otros" class="light-2">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">04</p>
+      <h2 data-i18n="more.h2">More projects</h2>
+    </div>
+    <div class="tiles">
+      <article class="tile">
+        <h3 data-i18n="more.shorts.t">Shorts Agent</h3>
+        <p data-i18n="more.shorts.d">An automatic pipeline for short educational videos: research → script → local Kokoro TTS voice → local Whisper alignment → Remotion animation → MP4. 100 % local, no paid APIs.</p>
+      </article>
+      <article class="tile">
+        <h3 data-i18n="more.invest.t">Autonomous investment agent</h3>
+        <p data-i18n="more.invest.d">Python, SQLite and Claude. An independent risk engine of pure functions (exposure, drawdown, stop-loss, kill switch), backtests with costs and learning validated out of sample. Paper trading only: a simulation account.</p>
+      </article>
+      <article class="tile">
+        <h3 data-i18n="more.prop.t">PropScout</h3>
+        <p data-i18n="more.prop.d">Today's player statistics for NBA and football, with over/under averages. Public repository.</p>
+        <a class="link" href="https://github.com/sergg34/propscout" rel="noopener">github.com/sergg34/propscout</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:clamp(40px,6vw,72px)">
+      <p class="eyebrow">05</p>
+      <h2 data-i18n="about.h2">About me</h2>
+      <p class="lead" data-i18n="about.p1">I am a digital designer who moved into AI automation and data. I build tools with Claude Code, back them with data in Sheets, SQL and Python, and design them so people understand them.</p>
+    </div>
+    <div class="about">
+      <div>
+        <h3 data-i18n="exp.h3">Experience</h3>
+        <div class="block"><b data-i18n="exp.1.t">Digital Design intern · Col·legi Oficial de Metges de Lleida · Jan–Jun 2025</b><span data-i18n="exp.1.d">Communication, WordPress website, signage and social media, events for more than 100 members, magazine layout and a photobook.</span></div>
+        <div class="block"><b data-i18n="exp.2.t">T-shirt design · Shirtpost · Sep 2022 – Jun 2023</b><span data-i18n="exp.2.d">Made-to-order designs and order management.</span></div>
+        <h3 style="margin-top:40px" data-i18n="edu.h3">Education</h3>
+        <div class="block"><b data-i18n="edu.1">BA in Digital Design and Creative Technologies · UdL · 2022–2025</b></div>
+        <div class="block"><b data-i18n="edu.2">IBM Data Analyst Professional Certificate (Coursera) · in progress: Excel, SQL, Python, visualisation</b></div>
+        <h3 style="margin-top:40px" data-i18n="lang.h3">Languages</h3>
+        <div class="block"><b data-i18n="lang.v">Catalan and Spanish native · English C1</b></div>
+      </div>
+      <div>
+        <h3 data-i18n="skills.h3">Skills</h3>
+        <ul class="skills">
+          <li><span class="ics" aria-hidden="true"><img src="assets/icons/claude-code.svg" alt="" width="24" height="24" loading="lazy"></span><span data-i18n="skills.1">AI and automation: Claude Code, agents, Skills, prompts with JSON schema, Google Apps Script</span></li>
+          <li><span class="ics" aria-hidden="true"><img src="assets/icons/google-sheets.svg" alt="" width="24" height="24" loading="lazy"><img src="assets/icons/python.svg" alt="" width="24" height="24" loading="lazy"></span><span data-i18n="skills.2">Data: Excel, Google Sheets, SQL, Python, applied statistics, dashboards</span></li>
+          <li><span class="ics" aria-hidden="true"><img src="assets/icons/typescript.svg" alt="" width="24" height="24" loading="lazy"><img src="assets/icons/nextjs.svg" alt="" width="24" height="24" loading="lazy"><img src="assets/icons/fastapi.svg" alt="" width="24" height="24" loading="lazy"><img src="assets/icons/playwright.svg" alt="" width="24" height="24" loading="lazy"></span><span data-i18n="skills.3">Development: TypeScript, Next.js, React, FastAPI, SQLite, Playwright, tests</span></li>
+          <li><span data-i18n="skills.4">Design: Figma, Photoshop, Illustrator, InDesign, UI/UX, DaVinci Resolve, Premiere</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact on-dark">
+  <div class="wrap">
+    <p class="eyebrow">06</p>
+    <h2 data-i18n="contact.h2">Let's talk</h2>
+    <p class="lead" data-i18n="contact.p">Hiring for AI automation, data or digital operations? Write to me.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:sergilm8303@gmail.com" data-i18n="contact.cta">Contact</a>
+      <a class="link" href="https://www.linkedin.com/in/sergilm" rel="noopener">LinkedIn</a>
+      <a class="link" href="https://github.com/sergg34" rel="noopener">GitHub</a>
+    </div>
+    <p class="mail">sergilm8303@gmail.com</p>
+    <p class="muted" data-i18n="contact.loc">Balaguer (Lleida) · On-site, hybrid or remote</p>
+    <!-- HUECO: enlace «Descargar CV» (cv.pdf) cuando exista una versión pública sin teléfono. -->
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p data-i18n="footer.line">© Sergi López Martínez · Built with Operations Hub</p></div>
+</footer>
+
+<script>
+(function(){
+  var T={
+  es:{
+   'skip':'Saltar al contenido','nav.hub':'Operations Hub','nav.sheet':'Hoja','nav.jobhunter':'JobHunter','nav.about':'Sobre mí','nav.cta':'Contactar',
+   'meta.title':'Sergi López · Automatización con IA y datos',
+   'meta.description':'Sergi López crea automatización con IA: un hub que orquesta Claude Code, un modelo en Sheets y un asistente con guardián de veracidad. Balaguer (Lleida).',
+   'aria.main':'Principal','aria.lang':'Idioma','aria.z':'z = 1,77 / 2','kpi.v3':'+9,28 u','kpi.v4':'+0,93 u','kpi.z':'z = 1,77','z.tag':'1,77',
+   'hero.eyebrow':'Automatización con IA y datos','hero.h1':'Diseño y construyo sistemas que automatizan trabajo real con IA y datos.','hero.sub':'Sergi López Martínez. Balaguer (Lleida). Presencial, híbrido o remoto. Tres proyectos muestran cómo trabajo.','hero.cta':'Contactar','hero.cta2':'Ver los proyectos',
+   'proof.1.t':'Operations Hub','proof.1.d':'Orquesta Claude Code del cliente a la entrega versionada. 38 servicios, 69 tests.',
+   'proof.2.t':'Hoja automatizada','proof.2.d':'Google Sheets + Apps Script, se ejecuta cada día a las 8:00. 44 entradas liquidadas, estadística honesta.',
+   'proof.3.t':'JobHunter AI','proof.3.d':'Asistente de búsqueda de empleo con guardián de veracidad. 46 tests.',
+   'offer.1':'Automatización de procesos con IA: Claude Code, agentes, Skills.','offer.2':'Hojas de cálculo automatizadas y análisis de datos.','offer.3':'Herramientas internas web (Next.js, FastAPI) con tests.','offer.4':'Diseño digital y UI, para que las herramientas se entiendan.',
+   'hub.h2':'Digital Skills Architecture – Operations Hub','hub.lead':'Un centro de operaciones local que gestiona un negocio de servicios digitales con Claude Code.','hub.p1':'Orquesta Claude Code en una sola cadena: clientes → proyectos → servicios → ejecución por fases → comprobaciones reales → aprobación → entrega versionada.',
+   'ph.1':'Briefing','ph.2':'Estructura y textos','ph.3':'Diseño y construcción','ph.4':'Entrega','ph.ok':'Aprobada','ph.run':'En curso','ph.wait':'Pendiente',
+   'hub.big1.l':'servicios definidos en YAML: web, datos, diseño, marketing, integraciones, calidad, operaciones. Añadir un servicio es añadir una carpeta.','hub.big2.l':'tests unitarios, más tests e2e con Playwright y ESLint con fronteras entre módulos.',
+   'hub.skills.h3':'Skills con huecos','hub.skills.p':'Skills como brand.style, copy.write y qa.review ocupan huecos con nombre. Cada una se activa con un botón, por ejecución.',
+   'hub.checks.h3':'Comprobaciones reales','hub.checks.p':'Cada tarea tiene que pasar antes de avanzar.','hub.check.1':'HTML válido','hub.check.2':'Tests Playwright','hub.check.3':'Accesibilidad con axe','hub.check.4':'Lighthouse ≥ 90','hub.check.5':'Capturas en 3 tamaños, sin scroll horizontal','hub.check.6':'Revisión por otra sesión de Claude',
+   'hub.control.h3':'Control humano','hub.control.p':'Aprobaciones por fase, entregas inmutables (v1, v2…), presupuestos con PDF, finanzas por proyecto y servicio, copias de seguridad diarias.',
+   'hub.stack.h3':'Stack','hub.stack.p':'Next.js 16, React 19, TypeScript, SQLite (better-sqlite3 + Drizzle), un worker en Node que lanza Claude Code CLI, Playwright, axe-core, Lighthouse, html-validate, Zod.',
+   'hub.proof':'Este portfolio se construyó con el Hub, con su servicio de landing page.','hub.link':'Pídeme una demo','hub.private':'El repositorio es privado.',
+   'sheet.h2':'Un modelo del mercado de cuotas que se ejecuta solo cada mañana','sheet.lead':'Google Sheets y Apps Script, no Excel. Busca ineficiencias del mercado y registra resultados en unidades simuladas, sin dinero real.','sheet.how.h3':'Cómo funciona',
+   'sheet.how.1':'Un disparador diario a las 8:00 (Europe/Madrid) ejecuta el Apps Script. Sin IA en ejecución: aritmética y estadística.',
+   'sheet.how.2':'Datos de The Odds API v4, plan gratuito, 500 créditos al mes. Consulta primero el endpoint gratuito de eventos y pide cuotas solo si hay partidos: unos 16–18 créditos al día, con reserva para liquidar.',
+   'sheet.how.3':'Quita el margen de la casa de referencia (devig multiplicativo, Pinnacle) para obtener la probabilidad justa. Registra una entrada cuando otra casa paga por encima: valor esperado ≥ 2 %. Una referencia alternativa por consenso de casas exige ≥ 5 %.',
+   'sheet.how.4':'Tamaño por Kelly fraccionado (¼) con topes. Liquidación automática con el marcador final; nulos, aplazados y revisión manual nunca inventan un resultado.',
+   'sheet.how.5':'Pestañas: registro (24 columnas, protegido), DASHBOARD con KPIs y gráficos filtrables, HISTORIAL Y ANÁLISIS, CONFIG con todos los parámetros, LOG. Independiente del proveedor mediante adaptadores.',
+   'sheet.val.h3':'Validación estadística','sheet.val.p':'ROI y yield, test z de calibración, test z de ventaja, Brier score, tablas por tramos de probabilidad y cuota.','sheet.res.h3':'Resultados, 19 nov – 4 dic 2026 (simulado)',
+   'sheet.kpi.1':'entradas liquidadas','sheet.kpi.2':'unidades simuladas','sheet.kpi.3':'de resultado','sheet.kpi.4':'esperadas por el modelo','sheet.kpi.5':'z = 1,77, por debajo de 2: no significativo',
+   'sheet.honest':'Funciona técnicamente. 44 muestras no demuestran ventaja. El resultado superó lo que el modelo esperaba, y lo trato como suerte hasta que los datos digan otra cosa. Siguiente paso: medir el CLV.','sheet.tags':'Google Sheets · Apps Script · Estadística',
+   'jh.lead':'Un asistente local de búsqueda de empleo que no deja que un CV afirme lo que tu perfil no dice.',
+   'jh.1':'Importa ofertas de LinkedIn (texto, URL o alertas de email), InfoJobs, Adzuna y Remotive, sin duplicados.',
+   'jh.2':'Criba primero sin IA (nivel, ubicación, distancia con OpenStreetMap). Después Claude analiza lo que queda y su salida es JSON validado por esquema. Una fórmula fija y documentada calcula las tres puntuaciones.',
+   'jh.3':'Genera CV y cartas en PDF y DOCX aptos para ATS.','jh.guard.h3':'Guardián de veracidad','jh.guard.p':'Bloquea la descarga si el texto contiene cifras, herramientas o títulos que no están en el perfil.',
+   'jh.priv.h3':'Privacidad','jh.priv.p':'Nunca envía nombre, email ni teléfono a la IA. Las credenciales están en el Administrador de credenciales de Windows.','jh.stat.l':'tests',
+   'jh.ui.t':'Descarga bloqueada','jh.ui.d':'El texto contiene una cifra, una herramienta o un título que no está en el perfil. Edítalo o añádelo antes al perfil.',
+   'more.h2':'Otros proyectos',
+   'more.shorts.d':'Un pipeline automático de vídeos cortos de divulgación: investigación → guion → voz TTS local Kokoro → alineado con Whisper local → animación con Remotion → MP4. 100 % local, sin APIs de pago.',
+   'more.invest.t':'Agente de inversión autónomo','more.invest.d':'Python, SQLite y Claude. Un motor de riesgo independiente con funciones puras (exposición, drawdown, stop-loss, kill switch), backtests con costes y aprendizaje validado fuera de muestra. Solo cuenta de simulación (paper trading).',
+   'more.prop.d':'Estadísticas de jugadores de NBA y fútbol del día, con medias over/under. Repositorio público.',
+   'about.h2':'Sobre mí','about.p1':'Soy diseñador digital y me he especializado en automatización con IA y datos. Construyo herramientas con Claude Code, las apoyo en datos con Sheets, SQL y Python, y las diseño para que se entiendan.',
+   'exp.h3':'Experiencia','exp.1.t':'Becario en Diseño Digital · Col·legi Oficial de Metges de Lleida · ene–jun 2025','exp.1.d':'Comunicación, web WordPress, cartelería y redes, eventos para más de 100 colegiados, maquetación de revistas y photobook.',
+   'exp.2.t':'Diseño de camisetas · Shirtpost · sep 2022 – jun 2023','exp.2.d':'Diseños bajo demanda y gestión de pedidos.',
+   'edu.h3':'Formación','edu.1':'Grado en Diseño Digital y Tecnologías Creativas · UdL · 2022–2025','edu.2':'IBM Data Analyst Professional Certificate (Coursera) · en curso: Excel, SQL, Python, visualización',
+   'lang.h3':'Idiomas','lang.v':'Catalán y castellano nativos · Inglés C1',
+   'skills.h3':'Habilidades','skills.1':'IA y automatización: Claude Code, agentes, Skills, prompts con esquema JSON, Google Apps Script','skills.2':'Datos: Excel, Google Sheets, SQL, Python, estadística aplicada, dashboards','skills.3':'Desarrollo: TypeScript, Next.js, React, FastAPI, SQLite, Playwright, tests','skills.4':'Diseño: Figma, Photoshop, Illustrator, InDesign, UI/UX, DaVinci Resolve, Premiere',
+   'contact.h2':'Hablemos','contact.p':'¿Buscas a alguien para automatización con IA, datos u operaciones digitales? Escríbeme.','contact.cta':'Contactar','contact.loc':'Balaguer (Lleida) · Presencial, híbrido o remoto',
+   'footer.line':'© Sergi López Martínez · Construido con Operations Hub'
+  },
+  ca:{
+   'skip':'Salta al contingut','nav.hub':'Operations Hub','nav.sheet':'Full','nav.jobhunter':'JobHunter','nav.about':'Sobre mi','nav.cta':'Contactar',
+   'meta.title':'Sergi López · Automatització amb IA i dades',
+   'meta.description':'Sergi López crea automatització amb IA: un hub que orquestra Claude Code, un model a Sheets i un assistent amb guardià de veracitat. Balaguer (Lleida).',
+   'aria.main':'Principal','aria.lang':'Idioma','aria.z':'z = 1,77 / 2','kpi.v3':'+9,28 u','kpi.v4':'+0,93 u','kpi.z':'z = 1,77','z.tag':'1,77',
+   'hero.eyebrow':'Automatització amb IA i dades','hero.h1':'Dissenyo i construeixo sistemes que automatitzen feina real amb IA i dades.','hero.sub':'Sergi López Martínez. Balaguer (Lleida). Presencial, híbrid o remot. Tres projectes mostren com treballo.','hero.cta':'Contactar','hero.cta2':'Veure els projectes',
+   'proof.1.t':'Operations Hub','proof.1.d':'Orquestra Claude Code del client al lliurament versionat. 38 serveis, 69 tests.',
+   'proof.2.t':'Full automatitzat','proof.2.d':'Google Sheets + Apps Script, s\'executa cada dia a les 8:00. 44 entrades liquidades, estadística honesta.',
+   'proof.3.t':'JobHunter AI','proof.3.d':'Assistent de cerca de feina amb guardià de veracitat. 46 tests.',
+   'offer.1':'Automatització de processos amb IA: Claude Code, agents, Skills.','offer.2':'Fulls de càlcul automatitzats i anàlisi de dades.','offer.3':'Eines internes web (Next.js, FastAPI) amb tests.','offer.4':'Disseny digital i UI, perquè les eines s\'entenguin.',
+   'hub.h2':'Digital Skills Architecture – Operations Hub','hub.lead':'Un centre d\'operacions local que gestiona un negoci de serveis digitals amb Claude Code.','hub.p1':'Orquestra Claude Code en una sola cadena: clients → projectes → serveis → execució per fases → comprovacions reals → aprovació → lliurament versionat.',
+   'ph.1':'Briefing','ph.2':'Estructura i textos','ph.3':'Disseny i construcció','ph.4':'Lliurament','ph.ok':'Aprovada','ph.run':'En curs','ph.wait':'Pendent',
+   'hub.big1.l':'serveis definits en YAML: web, dades, disseny, màrqueting, integracions, qualitat, operacions. Afegir un servei és afegir una carpeta.','hub.big2.l':'tests unitaris, més tests e2e amb Playwright i ESLint amb fronteres entre mòduls.',
+   'hub.skills.h3':'Skills amb buits','hub.skills.p':'Skills com brand.style, copy.write i qa.review ocupen buits amb nom. Cadascuna s\'activa amb un botó, per execució.',
+   'hub.checks.h3':'Comprovacions reals','hub.checks.p':'Cada tasca ha de passar abans d\'avançar.','hub.check.1':'HTML vàlid','hub.check.2':'Tests Playwright','hub.check.3':'Accessibilitat amb axe','hub.check.4':'Lighthouse ≥ 90','hub.check.5':'Captures en 3 mides, sense scroll horitzontal','hub.check.6':'Revisió per una altra sessió de Claude',
+   'hub.control.h3':'Control humà','hub.control.p':'Aprovacions per fase, lliuraments immutables (v1, v2…), pressupostos amb PDF, finances per projecte i servei, còpies de seguretat diàries.',
+   'hub.stack.h3':'Stack','hub.stack.p':'Next.js 16, React 19, TypeScript, SQLite (better-sqlite3 + Drizzle), un worker en Node que llança Claude Code CLI, Playwright, axe-core, Lighthouse, html-validate, Zod.',
+   'hub.proof':'Aquest portfolio es va construir amb el Hub, amb el seu servei de landing page.','hub.link':'Demana\'m una demo','hub.private':'El repositori és privat.',
+   'sheet.h2':'Un model del mercat de quotes que s\'executa sol cada matí','sheet.lead':'Google Sheets i Apps Script, no Excel. Cerca ineficiències del mercat i registra resultats en unitats simulades, sense diners reals.','sheet.how.h3':'Com funciona',
+   'sheet.how.1':'Un disparador diari a les 8:00 (Europe/Madrid) executa l\'Apps Script. Sense IA en execució: aritmètica i estadística.',
+   'sheet.how.2':'Dades de The Odds API v4, pla gratuït, 500 crèdits al mes. Consulta primer l\'endpoint gratuït d\'esdeveniments i demana quotes només si hi ha partits: uns 16–18 crèdits al dia, amb reserva per liquidar.',
+   'sheet.how.3':'Treu el marge de la casa de referència (devig multiplicatiu, Pinnacle) per obtenir la probabilitat justa. Registra una entrada quan una altra casa paga per sobre: valor esperat ≥ 2 %. Una referència alternativa per consens de cases exigeix ≥ 5 %.',
+   'sheet.how.4':'Mida per Kelly fraccionat (¼) amb topalls. Liquidació automàtica amb el marcador final; nuls, ajornats i revisió manual no inventen mai un resultat.',
+   'sheet.how.5':'Pestanyes: registre (24 columnes, protegit), DASHBOARD amb KPIs i gràfics filtrables, HISTORIAL I ANÀLISI, CONFIG amb tots els paràmetres, LOG. Independent del proveïdor mitjançant adaptadors.',
+   'sheet.val.h3':'Validació estadística','sheet.val.p':'ROI i yield, test z de calibració, test z d\'avantatge, Brier score, taules per trams de probabilitat i quota.','sheet.res.h3':'Resultats, 19 nov – 4 des 2026 (simulat)',
+   'sheet.kpi.1':'entrades liquidades','sheet.kpi.2':'unitats simulades','sheet.kpi.3':'de resultat','sheet.kpi.4':'esperades pel model','sheet.kpi.5':'z = 1,77, per sota de 2: no significatiu',
+   'sheet.honest':'Funciona tècnicament. 44 mostres no demostren avantatge. El resultat va superar el que el model esperava, i el tracto com a sort fins que les dades diguin una altra cosa. Pròxim pas: mesurar el CLV.','sheet.tags':'Google Sheets · Apps Script · Estadística',
+   'jh.lead':'Un assistent local de cerca de feina que no deixa que un CV afirmi el que el teu perfil no diu.',
+   'jh.1':'Importa ofertes de LinkedIn (text, URL o alertes d\'email), InfoJobs, Adzuna i Remotive, sense duplicats.',
+   'jh.2':'Criba primer sense IA (nivell, ubicació, distància amb OpenStreetMap). Després Claude analitza el que queda i la seva sortida és JSON validat per esquema. Una fórmula fixa i documentada calcula les tres puntuacions.',
+   'jh.3':'Genera CV i cartes en PDF i DOCX aptes per a ATS.','jh.guard.h3':'Guardià de veracitat','jh.guard.p':'Bloqueja la descàrrega si el text conté xifres, eines o títols que no són al perfil.',
+   'jh.priv.h3':'Privadesa','jh.priv.p':'Mai envia nom, email ni telèfon a la IA. Les credencials són al Gestor de credencials de Windows.','jh.stat.l':'tests',
+   'jh.ui.t':'Descàrrega bloquejada','jh.ui.d':'El text conté una xifra, una eina o un títol que no és al perfil. Edita\'l o afegeix-lo abans al perfil.',
+   'more.h2':'Altres projectes',
+   'more.shorts.d':'Un pipeline automàtic de vídeos curts de divulgació: recerca → guió → veu TTS local Kokoro → alineació amb Whisper local → animació amb Remotion → MP4. 100 % local, sense APIs de pagament.',
+   'more.invest.t':'Agent d\'inversió autònom','more.invest.d':'Python, SQLite i Claude. Un motor de risc independent amb funcions pures (exposició, drawdown, stop-loss, kill switch), backtests amb costos i aprenentatge validat fora de mostra. Només compte de simulació (paper trading).',
+   'more.prop.d':'Estadístiques de jugadors de NBA i futbol del dia, amb mitjanes over/under. Repositori públic.',
+   'about.h2':'Sobre mi','about.p1':'Sóc dissenyador digital i m\'he especialitzat en automatització amb IA i dades. Construeixo eines amb Claude Code, les recolzo en dades amb Sheets, SQL i Python, i les dissenyo perquè s\'entenguin.',
+   'exp.h3':'Experiència','exp.1.t':'Becari en Disseny Digital · Col·legi Oficial de Metges de Lleida · gen–jun 2025','exp.1.d':'Comunicació, web WordPress, cartelleria i xarxes, esdeveniments per a més de 100 col·legiats, maquetació de revistes i photobook.',
+   'exp.2.t':'Disseny de samarretes · Shirtpost · set 2022 – jun 2023','exp.2.d':'Dissenys sota demanda i gestió de comandes.',
+   'edu.h3':'Formació','edu.1':'Grau en Disseny Digital i Tecnologies Creatives · UdL · 2022–2025','edu.2':'IBM Data Analyst Professional Certificate (Coursera) · en curs: Excel, SQL, Python, visualització',
+   'lang.h3':'Idiomes','lang.v':'Català i castellà natius · Anglès C1',
+   'skills.h3':'Habilitats','skills.1':'IA i automatització: Claude Code, agents, Skills, prompts amb esquema JSON, Google Apps Script','skills.2':'Dades: Excel, Google Sheets, SQL, Python, estadística aplicada, dashboards','skills.3':'Desenvolupament: TypeScript, Next.js, React, FastAPI, SQLite, Playwright, tests','skills.4':'Disseny: Figma, Photoshop, Illustrator, InDesign, UI/UX, DaVinci Resolve, Premiere',
+   'contact.h2':'Parlem','contact.p':'Busques algú per a automatització amb IA, dades o operacions digitals? Escriu-me.','contact.cta':'Contactar','contact.loc':'Balaguer (Lleida) · Presencial, híbrid o remot',
+   'footer.line':'© Sergi López Martínez · Construït amb Operations Hub'
+  }};
+  var els=[].slice.call(document.querySelectorAll('[data-i18n]'));
+  els.forEach(function(e){e.setAttribute('data-en',e.textContent)});
+  var arias=[].slice.call(document.querySelectorAll('[data-i18n-aria]'));
+  arias.forEach(function(e){e.setAttribute('data-en-aria',e.getAttribute('aria-label'))});
+  var metaDesc=document.querySelector('meta[name="description"]'),ogDesc=document.querySelector('meta[property="og:description"]'),ogTitle=document.querySelector('meta[property="og:title"]'),ogLoc=document.querySelector('meta[property="og:locale"]');
+  var EN={title:document.title,desc:metaDesc.content};
+  var btns=[].slice.call(document.querySelectorAll('[data-lang]'));
+  function set(l,save){
+    var d=T[l];
+    els.forEach(function(e){var k=e.getAttribute('data-i18n');e.textContent=(d&&d[k])||e.getAttribute('data-en')});
+    arias.forEach(function(e){var k=e.getAttribute('data-i18n-aria');e.setAttribute('aria-label',(d&&d[k])||e.getAttribute('data-en-aria'))});
+    var ti=d?d['meta.title']:EN.title,de=d?d['meta.description']:EN.desc;
+    document.title=ti;metaDesc.content=de;ogDesc.content=de;ogTitle.content=ti;ogLoc.content=l;
+    document.documentElement.lang=l;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l))});
+    if(save){try{localStorage.setItem('lang',l)}catch(x){}}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-lang'),true)})});
+  var l='en';
+  try{var s=localStorage.getItem('lang');if(s&&/^(en|es|ca)$/.test(s))l=s;else{var n=(navigator.language||'en').slice(0,2).toLowerCase();if(n==='ca'||n==='es')l=n}}catch(x){}
+  if(l!=='en')set(l,false);
+
+  /* Momento: 38 y 69 cuentan una sola vez al entrar en su sección */
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nums=[].slice.call(document.querySelectorAll('[data-count]'));
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(!en.isIntersecting)return;io.unobserve(en.target);
+      var el=en.target,end=+el.getAttribute('data-count'),t0=performance.now(),dur=900;
+      (function tick(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);el.textContent=Math.round(end*e);if(p<1)requestAnimationFrame(tick)})(t0);
+    })},{threshold:.6});
+    nums.forEach(function(n){io.observe(n)});
+  }
+})();
+</script>
+</body>
+</html>
