@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sergi López: AI automation and data tools</title>
-<meta name="description" content="Portfolio of Sergi López, who builds AI automation and data tools: an operations hub for Claude Code, an odds model in Google Sheets and a job-search assistant.">
+<meta name="description" content="Portfolio of Sergi López, who builds AI automation and data tools: an operations hub for Claude Code, an investment model in Google Sheets and a job-search assistant.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sergi López: AI automation and data tools">
-<meta property="og:description" content="An operations hub for Claude Code, an odds model in Google Sheets and a job-search assistant, built and tested by Sergi López.">
+<meta property="og:description" content="An operations hub for Claude Code, an investment model in Google Sheets and a job-search assistant, built and tested by Sergi López.">
 <meta property="og:url" content="https://sergg34.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -87,7 +87,7 @@
     #more .frame--split { --ratio: calc(100vh - 230px); }
     #about .frame--split { --ratio: calc(100vh - 260px); }
   }
-  /* the odds model's dashboard takes its screen's height from a laptop up */
+  /* the investment model's dashboard takes its screen's height from a laptop up */
   @media (min-width: 1024px) {
     #sheet .frame { --ratio: calc(100vh - 290px); }
     #sheet .frame > .ui-dash { flex: 1; align-self: stretch; width: auto; max-width: none; margin: 0; align-content: center; gap: 36px; padding: 28px 32px 32px; }
@@ -129,6 +129,14 @@
     #contact .closing__links .grid > :first-child { grid-column: 1 / -1; }
     #contact .footer__col { grid-column: span 4; }
   }
+  /* short laptop screens (under 800px tall): a section grows with its content, as the kit does on a tablet */
+  @media (min-width: 1280px) and (max-height: 799px) {
+    main > :is(section, .section):not(.hero, .section--hero), footer.closing { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+    main > :is(section, .section):not(.hero, .section--hero) > .wrap, footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  }
+  /* the statement fits in two lines on a short or narrow screen */
+  #judgement .mo-la__type { font-size: min(clamp(44px, 9vw, 160px), 22vh); max-width: 16ch; }
+  @media (max-width: 639px) { #judgement .mo-la__type { font-size: clamp(44px, 13vw, 96px); } }
   /* the about section's rows */
   .cv { display: grid; gap: 0; }
   .cv li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -162,7 +170,7 @@
             </div>
             <div class="menu-col span-3">
               <p class="t-label" data-i18n="nav.g2">Data</p>
-              <a href="#sheet"><span data-i18n="nav.sheet">Odds model</span><span data-i18n="nav.sheet.s">Google Sheets and Apps Script</span></a>
+              <a href="#sheet"><span data-i18n="nav.sheet">Investment model</span><span data-i18n="nav.sheet.s">Google Sheets and Apps Script</span></a>
               <a href="#more"><span data-i18n="nav.more">Other projects</span><span data-i18n="nav.more.s">Video, trading, real estate</span></a>
             </div>
           </div>
@@ -198,7 +206,7 @@
           <a class="btn btn--secondary" href="#hub" data-i18n="hero.cta2">See the projects</a>
         </div>
       </div>
-      <div class="hero__window" role="img" aria-label="The Operations Hub building this portfolio: briefing, structure and copy done, the build running its checks" data-i18n-aria="aria.win">
+      <div class="hero__window" role="img" aria-label="The Operations Hub building this portfolio: briefing and copy done, the build running its checks" data-i18n-aria="aria.win">
         <div class="ly-piece" aria-hidden="true">
           <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
             <div class="ui-pipe__head">
@@ -393,21 +401,21 @@
   <section class="section ground-inverse g2m" id="sheet" aria-labelledby="sheet-h">
     <div class="wrap grid grid--top">
         <div class="span-6 stack-5">
-          <h2 id="sheet-h" data-i18n="sheet.h2">An odds model in Google Sheets that runs every morning</h2>
-          <p data-i18n="sheet.p1">At 8:00 Apps Script pulls prices from The Odds API, removes the bookmaker margin against Pinnacle and logs an entry when the expected value is 2% or more. Stakes follow a quarter Kelly, in simulated units.</p>
-          <p data-i18n="sheet.p2">44 settled entries gave +9.28 units where the model expected +0.93. With z at 1.77, under 2, that proves nothing yet, so I treat it as luck until more data says otherwise.</p>
+          <h2 id="sheet-h" data-i18n="sheet.h2">An investment model in Google Sheets that runs every morning</h2>
+          <p data-i18n="sheet.p1">At 8:00 Apps Script pulls live market prices through an API, compares them with a fair-value benchmark and opens a position only when the expected return is 2% or more. Position size follows a quarter-Kelly rule, on simulated capital.</p>
+          <p data-i18n="sheet.p2">44 closed positions returned +9.28 units against +0.93 expected. A z-score of 1.77 is below the 2 that significance needs, so I treat the excess as noise until the sample grows.</p>
         </div>
         <div class="frame span-6 start-7" data-visual>
-          <div class="ui ui-panel ui-dash" role="img" aria-label="The model's dashboard: 44 settled entries, 27 units staked, a result of plus 9.28 units against plus 0.93 expected, z score 1.77 against the 2 needed" data-i18n-aria="aria.dash">
+          <div class="ui ui-panel ui-dash" role="img" aria-label="The model's dashboard: 44 closed positions, 27 units of simulated capital deployed, a return of plus 9.28 units against plus 0.93 expected, z score 1.77 against the 2 needed" data-i18n-aria="aria.dash">
             <div class="ui-dash__head" aria-hidden="true"><img src="assets/icons/google-sheets.svg" alt=""><b>DASHBOARD</b><span>19 Nov to 4 Dec 2026</span></div>
             <div class="ui-dash__kpis" aria-hidden="true">
-              <div class="ui-dash__kpi"><b>44</b><span data-i18n="dash.k1">settled entries</span></div>
-              <div class="ui-dash__kpi"><b>27 u</b><span data-i18n="dash.k2">simulated units staked</span></div>
-              <div class="ui-dash__kpi is-key"><b data-i18n="dash.v3">+9.28 u</b><span data-i18n="dash.k3">result</span></div>
+              <div class="ui-dash__kpi"><b>44</b><span data-i18n="dash.k1">closed positions</span></div>
+              <div class="ui-dash__kpi"><b>27 u</b><span data-i18n="dash.k2">simulated capital deployed</span></div>
+              <div class="ui-dash__kpi is-key"><b data-i18n="dash.v3">+9.28 u</b><span data-i18n="dash.k3">return</span></div>
               <div class="ui-dash__kpi"><b data-i18n="dash.v4">+0.93 u</b><span data-i18n="dash.k4">expected by the model</span></div>
             </div>
             <div class="ui-dash__z" aria-hidden="true">
-              <div class="ui-dash__zlabel"><span data-i18n="dash.z">Edge test, z score</span><b data-i18n="dash.zv">1.77</b></div>
+              <div class="ui-dash__zlabel"><span data-i18n="dash.z">Significance test, z</span><b data-i18n="dash.zv">1.77</b></div>
               <div class="ui-dash__track"><i></i><s></s></div>
               <div class="ui-dash__scale"><span>0</span><span data-i18n="dash.z2">2 needed</span><span>3</span></div>
             </div>
@@ -534,7 +542,7 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Sergi López</a>
           <p class="footer__lede" data-i18n="foot.lede">AI automation and data tools, from Balaguer, Lleida.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3 data-i18n="nav.projects">Projects</h3><ul><li><a href="#hub">Operations Hub</a></li><li><a href="#sheet" data-i18n="nav.sheet">Odds model</a></li><li><a href="#jobhunter">JobHunter AI</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3 data-i18n="nav.projects">Projects</h3><ul><li><a href="#hub">Operations Hub</a></li><li><a href="#sheet" data-i18n="nav.sheet">Investment model</a></li><li><a href="#jobhunter">JobHunter AI</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-i18n="foot.me">Me</h3><ul><li><a href="#about" data-i18n="nav.about">About</a></li><li><a href="#more" data-i18n="nav.more">Other projects</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-i18n="foot.find">Profiles</h3><ul><li><a href="https://www.linkedin.com/in/sergilm">LinkedIn</a></li><li><a href="https://github.com/sergg34">GitHub</a></li></ul></div>
       </div>
@@ -554,11 +562,11 @@
     'aria.main': ['Principal', 'Principal'], 'aria.lang': ['Idioma', 'Idioma'],
     'aria.win': ['El Operations Hub construyendo este portfolio: briefing, estructura y textos hechos, la construcción pasando sus comprobaciones', "L'Operations Hub construint aquest portfolio: briefing, estructura i textos fets, la construcció passant les comprovacions"],
     'aria.app': ['El catálogo de servicios del Hub junto a las comprobaciones de una landing page', "El catàleg de serveis del Hub al costat de les comprovacions d'una landing page"],
-    'aria.dash': ['El panel del modelo: 44 entradas liquidadas, 27 unidades apostadas, resultado de +9,28 unidades frente a +0,93 esperadas, z de 1,77 frente al 2 necesario', 'El tauler del model: 44 entrades liquidades, 27 unitats apostades, resultat de +9,28 unitats davant +0,93 esperades, z d’1,77 davant el 2 necessari'],
+    'aria.dash': ['El panel del modelo: 44 posiciones cerradas, 27 unidades de capital simulado invertidas, rendimiento de +9,28 unidades frente a +0,93 esperadas, z de 1,77 frente al 2 necesario', 'El tauler del model: 44 posicions tancades, 27 unitats de capital simulat invertides, rendiment de +9,28 unitats davant +0,93 esperades, z d’1,77 davant el 2 necessari'],
     'nav.projects': ['Proyectos', 'Projectes'], 'nav.g1': ['Automatización', 'Automatització'], 'nav.g2': ['Datos', 'Dades'],
     'nav.hub.s': ['Lleva el trabajo de clientes con Claude Code', 'Porta la feina de clients amb Claude Code'],
     'nav.jh.s': ['Búsqueda de empleo con control de verdad', 'Cerca de feina amb control de veracitat'],
-    'nav.sheet': ['Modelo de cuotas', 'Model de quotes'], 'nav.sheet.s': ['Google Sheets y Apps Script', 'Google Sheets i Apps Script'],
+    'nav.sheet': ['Modelo de inversión', "Model d'inversió"], 'nav.sheet.s': ['Google Sheets y Apps Script', 'Google Sheets i Apps Script'],
     'nav.more': ['Otros proyectos', 'Altres projectes'], 'nav.more.s': ['Vídeo, trading, inmobiliaria', 'Vídeo, trading, immobiliària'],
     'nav.data': ['Datos', 'Dades'], 'nav.about': ['Sobre mí', 'Sobre mi'],
     'cta': ['Escríbeme', "Escriu-me"],
@@ -578,12 +586,12 @@
     'parts.c3.p': ['El trabajo aprobado se convierte en una versión, v1 y luego v2, que nadie puede cambiar después.', 'La feina aprovada es converteix en una versió, v1 i després v2, que ningú pot canviar després.'],
     'mo.h2': ['Automatizar con criterio', 'Automatitzar amb criteri'],
     'mo.sub': ['Compruebo cada resultado con datos antes de fiarme de él, el del modelo y el mío. La sección siguiente lo muestra en una hoja de cálculo.', "Comprovo cada resultat amb dades abans de fiar-me'n, el del model i el meu. La secció següent ho mostra en un full de càlcul."],
-    'sheet.h2': ['Un modelo de cuotas en Google Sheets que se ejecuta cada mañana', 'Un model de quotes a Google Sheets que s’executa cada matí'],
-    'sheet.p1': ['A las 8:00, Apps Script trae precios de The Odds API, quita el margen de la casa contra Pinnacle y registra una entrada cuando el valor esperado es del 2 % o más. Los importes siguen un cuarto de Kelly, en unidades simuladas.', "A les 8:00, Apps Script porta preus de The Odds API, treu el marge de la casa contra Pinnacle i registra una entrada quan el valor esperat és del 2 % o més. Els imports segueixen un quart de Kelly, en unitats simulades."],
-    'sheet.p2': ['44 entradas liquidadas dieron +9,28 unidades donde el modelo esperaba +0,93. Con z en 1,77, por debajo de 2, aún no demuestra nada, así que lo trato como suerte hasta que más datos digan otra cosa.', '44 entrades liquidades van donar +9,28 unitats on el model n’esperava +0,93. Amb z a 1,77, per sota de 2, encara no demostra res, així que ho tracto com a sort fins que més dades diguin una altra cosa.'],
-    'dash.k1': ['entradas liquidadas', 'entrades liquidades'], 'dash.k2': ['unidades simuladas apostadas', 'unitats simulades apostades'],
-    'dash.v3': ['+9,28 u', '+9,28 u'], 'dash.k3': ['resultado', 'resultat'], 'dash.v4': ['+0,93 u', '+0,93 u'], 'dash.k4': ['esperadas por el modelo', 'esperades pel model'],
-    'dash.z': ['Test de ventaja, z', "Test d'avantatge, z"], 'dash.zv': ['1,77', '1,77'], 'dash.z2': ['2 necesario', '2 necessari'],
+    'sheet.h2': ['Un modelo de inversión en Google Sheets que se ejecuta cada mañana', "Un model d'inversió a Google Sheets que s'executa cada matí"],
+    'sheet.p1': ['A las 8:00, Apps Script descarga precios de mercado por API, los compara con un precio de referencia y abre una posición solo cuando la rentabilidad esperada es del 2 % o más. El tamaño de cada posición sigue un cuarto de Kelly, con capital simulado.', 'A les 8:00, Apps Script descarrega preus de mercat per API, els compara amb un preu de referència i obre una posició només quan la rendibilitat esperada és del 2 % o més. La mida de cada posició segueix un quart de Kelly, amb capital simulat.'],
+    'sheet.p2': ['44 posiciones cerradas dieron +9,28 unidades frente a +0,93 esperadas. Una z de 1,77 queda por debajo del 2 que pide la significación, así que trato el exceso como ruido hasta que la muestra crezca.', "44 posicions tancades van donar +9,28 unitats davant +0,93 esperades. Una z d'1,77 queda per sota del 2 que demana la significació, així que tracto l'excés com a soroll fins que la mostra creixi."],
+    'dash.k1': ['posiciones cerradas', 'posicions tancades'], 'dash.k2': ['capital simulado invertido', 'capital simulat invertit'],
+    'dash.v3': ['+9,28 u', '+9,28 u'], 'dash.k3': ['rendimiento', 'rendiment'], 'dash.v4': ['+0,93 u', '+0,93 u'], 'dash.k4': ['esperadas por el modelo', 'esperades pel model'],
+    'dash.z': ['Test de significación, z', 'Test de significació, z'], 'dash.zv': ['1,77', '1,77'], 'dash.z2': ['2 necesario', '2 necessari'],
     'jh.h2': ['JobHunter AI en 3 pasos.', 'JobHunter AI en 3 passos.'], 'jh.h2b': ['Python, FastAPI y SQLite, con 46 tests.', 'Python, FastAPI i SQLite, amb 46 tests.'],
     'jh.c1.h': ['Ofertas de 4 portales de empleo', "Ofertes de 4 portals d'ocupació"], 'jh.c1.p': ['De LinkedIn, InfoJobs, Adzuna y Remotive, sin duplicados antes de nada.', 'De LinkedIn, InfoJobs, Adzuna i Remotive, sense duplicats abans de res.'],
     'jh.c2.h': ['3 puntuaciones por oferta', '3 puntuacions per oferta'], 'jh.c2.p': ['Primero un filtro de reglas, luego Claude lee cada oferta y una fórmula fija da tres puntuaciones.', 'Primer un filtre de regles, després Claude llegeix cada oferta i una fórmula fixa dona tres puntuacions.'],
@@ -604,8 +612,8 @@
     'foot.trade': ['Los nombres y logos de productos son marcas de sus propietarios', 'Els noms i logos de productes són marques dels seus propietaris']
   };
   var META = {
-    es: ['Sergi López: herramientas de automatización con IA y datos', 'Portfolio de Sergi López, que construye herramientas de automatización con IA y datos: un hub de operaciones para Claude Code, un modelo de cuotas en Google Sheets y un asistente de búsqueda de empleo.'],
-    ca: ['Sergi López: eines d’automatització amb IA i dades', "Portfolio de Sergi López, que construeix eines d'automatització amb IA i dades: un hub d'operacions per a Claude Code, un model de quotes a Google Sheets i un assistent de cerca de feina."]
+    es: ['Sergi López: herramientas de automatización con IA y datos', 'Portfolio de Sergi López, que construye herramientas de automatización con IA y datos: un hub de operaciones para Claude Code, un modelo de inversión en Google Sheets y un asistente de búsqueda de empleo.'],
+    ca: ['Sergi López: eines d’automatització amb IA i dades', "Portfolio de Sergi López, que construeix eines d'automatització amb IA i dades: un hub d'operacions per a Claude Code, un model d'inversió a Google Sheets i un assistent de cerca de feina."]
   };
   // English unless the visitor picked CA or ES (kept in localStorage)
   var lang = 'en';
