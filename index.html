@@ -519,6 +519,7 @@
             <li><b data-i18n="about.3">IBM Data Analyst Professional Certificate</b><span data-i18n="about.3d">In progress</span></li>
             <li><b data-i18n="about.4">Catalan and Spanish native, English C1</b><span data-i18n="about.4d">Languages</span></li>
           </ul>
+          <a class="link" href="cv-en.pdf" data-cv data-i18n="cv.link">Download my CV (PDF)</a>
         </div>
         <div class="frame frame--split span-6 start-7" data-visual>
           <div class="dg" data-diagram><script type="application/json">{"layout": "hub", "alt": "The tools I build with: Claude Code, Python, TypeScript, Next.js, FastAPI, Google Sheets and Playwright.", "center": {"label": "Sergi", "icon": "ui:bot"}, "spokes": [{"label": "Claude Code", "icon": "claude"}, {"label": "Python", "icon": "python"}, {"label": "TypeScript", "icon": "typescript"}, {"label": "Next.js", "icon": "nextjs"}, {"label": "FastAPI", "icon": "fastapi"}, {"label": "Google Sheets", "icon": "google-sheets"}, {"label": "Playwright", "icon": "playwright"}]}</script></div>
@@ -543,7 +544,7 @@
           <p class="footer__lede" data-i18n="foot.lede">AI automation and data tools, from Balaguer, Lleida.</p>
         </div>
         <div class="span-2 start-7 footer__col"><h3 data-i18n="nav.projects">Projects</h3><ul><li><a href="#hub">Operations Hub</a></li><li><a href="#sheet" data-i18n="nav.sheet">Investment model</a></li><li><a href="#jobhunter">JobHunter AI</a></li></ul></div>
-        <div class="span-2 footer__col"><h3 data-i18n="foot.me">Me</h3><ul><li><a href="#about" data-i18n="nav.about">About</a></li><li><a href="#more" data-i18n="nav.more">Other projects</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-i18n="foot.me">Me</h3><ul><li><a href="#about" data-i18n="nav.about">About</a></li><li><a href="#more" data-i18n="nav.more">Other projects</a></li><li><a href="cv-en.pdf" data-cv data-i18n="cv.short">CV (PDF)</a></li></ul></div>
         <div class="span-2 footer__col"><h3 data-i18n="foot.find">Profiles</h3><ul><li><a href="https://www.linkedin.com/in/sergilm">LinkedIn</a></li><li><a href="https://github.com/sergg34">GitHub</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -600,6 +601,7 @@
     'more.1t': ['Vídeo', 'Vídeo'], 'more.1': ['Convierte un guion en un vídeo corto en mi propio ordenador: voz con Kokoro, subtítulos con Whisper, render con Remotion.', 'Converteix un guió en un vídeo curt al meu propi ordinador: veu amb Kokoro, subtítols amb Whisper, render amb Remotion.'],
     'more.2n': ['Agente de paper trading', 'Agent de paper trading'], 'more.2t': ['Finanzas', 'Finances'], 'more.2': ['Opera solo en papel, detrás de un motor de riesgo que dimensiona y bloquea cada orden.', 'Opera només en paper, darrere d’un motor de risc que dimensiona i bloqueja cada ordre.'],
     'more.3t': ['Inmobiliaria', 'Immobiliària'], 'more.3': ['Una herramienta de búsqueda de inmuebles, pública en GitHub.', "Una eina de cerca d'immobles, pública a GitHub."], 'more.3l': ['Leer el código de PropScout', 'Llegir el codi de PropScout'],
+    'cv.link': ['Descargar mi CV (PDF)', 'Descarregar el meu CV (PDF)'], 'cv.short': ['CV (PDF)', 'CV (PDF)'],
     'about.h2': ['Sobre mí.', 'Sobre mi.'], 'about.h2b': ['Un diseñador digital que construye automatización.', 'Un dissenyador digital que construeix automatització.'],
     'about.1': ['Becario de diseño digital, Col·legi Oficial de Metges de Lleida', 'Becari de disseny digital, Col·legi Oficial de Metges de Lleida'], 'about.1d': ['Ene a jun 2025', 'Gen a jun 2025'],
     'about.2': ['Grado en Diseño Digital y Tecnologías Creativas, UdL', 'Grau en Disseny Digital i Tecnologies Creatives, UdL'],
@@ -626,6 +628,8 @@
     document.title = META[lang][0];
     document.querySelector('meta[name=description]').setAttribute('content', META[lang][1]);
   }
+  // the CV in the page's language
+  document.querySelectorAll('[data-cv]').forEach(function (a) { a.href = 'cv-' + lang + '.pdf'; });
   document.querySelectorAll('.langs button').forEach(function (b) {
     var l = b.getAttribute('data-lang');
     b.setAttribute('aria-pressed', String(l === lang));
