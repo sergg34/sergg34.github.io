@@ -25,6 +25,22 @@
     if (io) io.observe(v);
   });
 
+  // menú: al elegir un enlace, el desplegable se cierra aunque la página no cambie (mismo documento, otro #ancla)
+  var shut = function (it) {
+    it.classList.add('is-shut');
+    it.addEventListener('mouseleave', function () { it.classList.remove('is-shut'); }, { once: true });
+  };
+  // al llegar desde el menú de otra página, el ratón sigue encima: que no se vuelva a abrir solo
+  var shutHovered = function () { document.querySelectorAll('.nav__item').forEach(function (it) { if (it.matches(':hover')) shut(it); }); };
+  shutHovered(); setTimeout(shutHovered, 250);
+  document.querySelectorAll('.nav__menu a').forEach(function (l) {
+    l.addEventListener('click', function () {
+      var it = l.closest('.nav__item'), nav = l.closest('.nav');
+      shut(it); l.blur();
+      if (nav && nav.classList.contains('is-open')) { nav.classList.remove('is-open'); var t = nav.querySelector('.nav__toggle'); if (t) t.setAttribute('aria-expanded', 'false'); }
+    });
+  });
+
   // galería: al pulsar una miniatura, se ve grande arriba (el original solo se oculta, para no perder sus controles)
   document.querySelectorAll('.proj__media').forEach(function (box) {
     var stage = box.querySelector('.stage');

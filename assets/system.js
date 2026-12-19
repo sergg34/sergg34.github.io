@@ -110,7 +110,7 @@ function nav() {
   nav.addEventListener('click', e => {
     if (nav.classList.contains('is-open') && e.target.closest?.('a[href]')) setOpen(false);
   });
-  window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  window.matchMedia('(min-width: 1280px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
 }
 
 function tabs() {
