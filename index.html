@@ -1,184 +1,38 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sergi López: AI automation and data tools</title>
-<meta name="description" content="Portfolio of Sergi López, who builds AI automation and data tools: an operations hub for Claude Code, an investment model in Google Sheets and a job-search assistant.">
+<title>Sergi López · Junior data and automation analyst</title>
+<meta name="description" content="Portfolio of Sergi López: AI automations and data tools in Python, Excel and Power BI, each with what it solved and what came out of it.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sergi López: AI automation and data tools">
-<meta property="og:description" content="An operations hub for Claude Code, an investment model in Google Sheets and a job-search assistant, built and tested by Sergi López.">
+<meta property="og:title" content="Sergi López · Junior data and automation analyst">
+<meta property="og:description" content="Portfolio of Sergi López: AI automations and data tools in Python, Excel and Power BI, each with what it solved and what came out of it.">
 <meta property="og:url" content="https://sergg34.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0f172a">
 <link rel="canonical" href="https://sergg34.github.io/">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
+<meta name="theme-color" content="#0f172a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #0f172a; --p-surface: #182033; --p-ink: #f8fafc; --p-muted: #a3aab5;
-  --p-accent: #22c55e; --p-accent-ink: #0f172a; --p-action: #22c55e; --p-action-ink: #0f172a;
-  --p-inv-bg: #f8fafc; --p-inv-surface: #e5e8ec; --p-inv-ink: #0f172a; --p-inv-muted: #5d6473;
-  --p-inv-accent: #0f172a; --p-inv-accent-ink: #f8fafc; --p-inv-action: #0f172a; --p-inv-action-ink: #f8fafc;
-  --font-display: "Epilogue", system-ui, sans-serif;
-  --font-text: "Epilogue", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.045em;
-  --ly-scale: 0.97;
-}
-</style>
-<link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/pipeline-board/fragment.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
-<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
-<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
-<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
-<link rel="stylesheet" href="assets/ui/files/fragment.css">
-<link rel="stylesheet" href="assets/ui/search/fragment.css">
-<link rel="stylesheet" href="assets/ui/notify/fragment.css">
-<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
-<style>
-  /* the hero window: the Hub's run of this page, rising out of the lit frame */
-  .hero--centred .hero__window .ui-pipe { width: 100%; max-width: none; }
-  /* app-frame (sections-library.md) */
-  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
-  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
-  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
-  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
-  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
-  @media (max-width: 1023px) {
-    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .app > .app__pane--list { max-height: 252px; }
-    .app > .app__pane--list::after { display: none; }
-    .app .ui-win__side { display: none; }
-    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
-    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
-  }
-  @media (max-width: 639px) {
-    .app.ui { grid-template-rows: minmax(0, 1fr); }
-    .app > .app__pane--list { display: none; }
-    .app > .app__pane + .app__pane { border-top: 0; }
-  }
-  #parts .panel, #jobhunter .panel { --p-h: 300px; }
-  @media (max-width: 639px) { #parts .panel, #jobhunter .panel { --p-h: 200px; } }
-  /* JobHunter's three cards fill their two screens below the desktop */
-  @media (min-width: 640px) and (max-width: 1023px) { #parts .panel, #jobhunter .panel { --p-h: max(200px, calc(66vh - 260px)); } }
-  /* a small laptop: #more's diagram takes the screen's height */
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    #more .frame--split { --ratio: calc(100vh - 230px); }
-    #about .frame--split { --ratio: calc(100vh - 260px); }
-  }
-  /* the investment model's dashboard takes its screen's height from a laptop up */
-  @media (min-width: 1024px) {
-    #sheet .frame { --ratio: calc(100vh - 290px); }
-    #sheet .frame > .ui-dash { flex: 1; align-self: stretch; width: auto; max-width: none; margin: 0; align-content: center; gap: 36px; padding: 28px 32px 32px; }
-    #sheet .ui-dash__kpi { padding: 18px 20px; }
-    #sheet .ui-dash__kpi b { font-size: 32px; }
-  }
-  /* JobHunter's three cards fill their two phone screens */
-  @media (max-width: 639px) { #jobhunter .panel { --p-h: max(200px, 35vh); } }
-  /* on a phone #more keeps its list and diagram on one screen */
-  @media (max-width: 639px) { #more .frame--split { --ratio: 70%; } }
-  /* the Sheets model's DASHBOARD tab, drawn as live HTML */
-  .ui-dash { padding: 18px 20px 22px; display: grid; gap: 16px; font: 400 13px/1.4 var(--font-text); }
-  .ui-dash__head { display: flex; align-items: center; gap: 10px; }
-  .ui-dash__head img { width: 18px; height: 18px; }
-  .ui-dash__head b { font-weight: 500; }
-  .ui-dash__head span { margin-left: auto; color: var(--u-muted); font-size: 12px; }
-  .ui-dash__kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .ui-dash__kpi { border: 1px solid var(--u-line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; }
-  .ui-dash__kpi b { font: 500 24px/1.15 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .ui-dash__kpi span { color: var(--u-muted); font-size: 12px; }
-  .ui-dash__kpi.is-key b { color: var(--accent); }
-  .ui-dash__z { display: grid; gap: 8px; }
-  .ui-dash__zlabel { display: flex; justify-content: space-between; color: var(--u-muted); font-size: 12px; }
-  .ui-dash__track { position: relative; height: 10px; border-radius: 99px; background: var(--u-line); }
-  .ui-dash__track i { position: absolute; inset: 0 auto 0 0; width: 59%; border-radius: inherit; background: var(--u-ink); opacity: .85; }
-  .ui-dash__track s { position: absolute; top: -4px; bottom: -4px; left: 66.6%; width: 2px; background: var(--u-muted); }
-  .ui-dash__scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--u-muted); font-variant-numeric: tabular-nums; }
-  @media (max-width: 639px) { .ui-dash__kpi b { font-size: 20px; } }
-  /* screen counts below the desktop: three stacked cards take two screens */
-  @media (max-width: 1023px) { #parts, #jobhunter { --h: 2; } }
-  /* tablets: the frames take the screen's leftover height, so each section ends on its screen */
-  @media (min-width: 640px) and (max-width: 1023px) {
-    #more .frame--split { --ratio: max(300px, calc(100vh - 640px)); }
-    #about .frame--split { --ratio: max(300px, calc(100vh - 620px)); }
-    #sheet .frame { --ratio: max(300px, calc(100vh - 640px)); }
-  }
-  @media (max-width: 639px) { .hero--centred .pill .muted { display: none; } }
-  @media (max-width: 1023px) {
-    #contact .closing__links .grid > :first-child { grid-column: 1 / -1; }
-    #contact .footer__col { grid-column: span 4; }
-  }
-  /* short laptop screens (under 800px tall): a section grows with its content, as the kit does on a tablet */
-  @media (min-width: 1280px) and (max-height: 799px) {
-    main > :is(section, .section):not(.hero, .section--hero), footer.closing { height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
-    main > :is(section, .section):not(.hero, .section--hero) > .wrap, footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
-  }
-  /* the statement fits in two lines on a short or narrow screen */
-  #judgement .mo-la__type { font-size: min(clamp(44px, 9vw, 160px), 22vh); max-width: 16ch; }
-  @media (max-width: 639px) { #judgement .mo-la__type { font-size: clamp(44px, 13vw, 96px); } }
-  /* the about section's rows */
-  .cv { display: grid; gap: 0; }
-  .cv li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .cv b { font-weight: 500; }
-  .cv span { color: var(--muted); font-size: var(--t-small); }
-  .cv p { grid-column: 1 / -1; margin: 0; }
-  .langs { display: flex; gap: 2px; }
-  .langs button { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--muted); font: 500 13px/1 var(--font-text); cursor: pointer; border-radius: var(--r-sm); }
-  .langs button[aria-pressed="true"] { color: var(--ink); }
-</style>
 </head>
-<body>
-<!-- type: software · site-kind software
-     deal: hero centred, nav nav-cards -> nav-centre (no project screenshots for the card panels), close close-type,
-     footer footer-statement, rhythm dark-band (the Sheets section on the inverse ground), buttons arrow, mark ring,
-     palette: the client's own logo colours (start.mjs brand), type epilogue; grounds: sage (lit frames)
-     moments: letters-assemble in #judgement -->
+<body data-page="index">
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top" data-i18n="skip">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Sergi López</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>Sergi López</a>
     <nav class="nav__links" aria-label="Main" data-i18n-aria="aria.main">
       <div class="nav__item">
-        <a class="nav__link" href="#hub"><span data-i18n="nav.projects">Projects</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label" data-i18n="nav.g1">Automation</p>
-              <a href="#hub">Operations Hub<span data-i18n="nav.hub.s">Runs client work with Claude Code</span></a>
-              <a href="#jobhunter">JobHunter AI<span data-i18n="nav.jh.s">Job search with a truth check</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label" data-i18n="nav.g2">Data</p>
-              <a href="#sheet"><span data-i18n="nav.sheet">Investment model</span><span data-i18n="nav.sheet.s">Google Sheets and Apps Script</span></a>
-              <a href="#more"><span data-i18n="nav.more">Other projects</span><span data-i18n="nav.more.s">Video, trading, real estate</span></a>
-            </div>
-          </div>
-        </div>
+        <a class="nav__link" href="projects.html"><span data-i18n="nav.projects">Projects</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid"><div class="menu-col span-3"><p data-i18n="tipo.auto" class="t-label">Automation</p><a href="projects.html#hub"><span data-i18n="p.hub.t">Operations Hub</span><span data-i18n="p.hub.l">My own app to run web and data jobs in phases with Claude Code, with automatic checks before anything goes out.</span></a><a href="projects.html#emails"><span data-i18n="p.emails.t">Order emails, logged on their own</span><span data-i18n="p.emails.l">Order emails are sorted, logged in Excel, and anything urgent sends a Telegram alert.</span></a><a href="projects.html#asistente"><span data-i18n="p.asistente.t">Office assistant that cites its sources</span><span data-i18n="p.asistente.l">A chat that answers a professional association&#x27;s questions from its own documents and shows where each answer comes from.</span></a><a href="projects.html#jobhunter"><span data-i18n="p.jobhunter.t">JobHunter AI</span><span data-i18n="p.jobhunter.l">Job search across 4 boards, with offers scored by Claude and a CV that cannot overstate.</span></a><a href="projects.html#facturas"><span data-i18n="p.facturas.t">Invoice extractor: from PDF to Excel</span><span data-i18n="p.facturas.l">Turns PDF invoices into an Excel sheet and flags the ones that do not add up.</span></a><a href="projects.html#precios"><span data-i18n="p.precios.t">Price monitor with alerts</span><span data-i18n="p.precios.l">Watches competitors&#x27; prices every day and sends a Telegram alert when they drop.</span></a><a href="projects.html#shorts"><span data-i18n="p.shorts.t">Shorts Agent</span><span data-i18n="p.shorts.l">Turns a script into a short video on my own machine: Kokoro voice, Whisper captions, Remotion render.</span></a></div><div class="menu-col span-3"><p data-i18n="tipo.datos" class="t-label">Data</p><a href="projects.html#dashboard"><span data-i18n="p.dashboard.t">Production and quality dashboard</span><span data-i18n="p.dashboard.l">Cleans a plant&#x27;s production sheets and shows each week which machine and shift fail most.</span></a><a href="projects.html#analisis"><span data-i18n="p.analisis.t">Sales analysis of a stationery shop, start to finish</span><span data-i18n="p.analisis.l">From a messy till export to 3 conclusions for management, in a Python notebook.</span></a><a href="projects.html#excel"><span data-i18n="p.excel.t">Order-tracking Excel with alerts</span><span data-i18n="p.excel.l">An order spreadsheet that flags what is late on its own and sums up the day on one sheet.</span></a><a href="projects.html#inversion"><span data-i18n="p.inversion.t">Investment model in Google Sheets</span><span data-i18n="p.inversion.l">A model that runs every morning with Apps Script and tests whether its results are more than luck.</span></a><a href="projects.html#papertrading"><span data-i18n="p.papertrading.t">Paper-trading agent</span><span data-i18n="p.papertrading.l">Trades on paper only, behind a risk engine that sizes and blocks every order.</span></a></div><div class="menu-col span-3"><p data-i18n="tipo.marketing" class="t-label">Creative marketing</p><a href="projects.html#spot"><span data-i18n="p.spot.t">An AI-made ad for an ice cream shop</span><span data-i18n="p.spot.l">A 10-second ad for an ice cream shop, made with AI in 30 minutes and with no shoot.</span></a></div><div class="menu-col span-3"><p data-i18n="tipo.web" class="t-label">Web and apps</p><a href="projects.html#ruta"><span data-i18n="p.ruta.t">Sales route app · proof of concept</span><span data-i18n="p.ruta.l">A map for a sales rep to plan and log visits on foot.</span></a><a href="projects.html#propscout"><span data-i18n="p.propscout.t">PropScout</span><span data-i18n="p.propscout.l">A property search tool, public on GitHub.</span></a></div></div></div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#hub">Hub</a></div>
-      <div class="nav__item"><a class="nav__link" href="#sheet" data-i18n="nav.data">Data</a></div>
-      <div class="nav__item"><a class="nav__link" href="#about" data-i18n="nav.about">About</a></div>
+      <div class="nav__item nav__item--f"><a class="nav__link" href="projects.html#emails"><span data-i18n="p.emails.c">Order emails</span></a></div><div class="nav__item nav__item--f"><a class="nav__link" href="projects.html#asistente"><span data-i18n="p.asistente.c">Assistant</span></a></div><div class="nav__item nav__item--f"><a class="nav__link" href="projects.html#dashboard"><span data-i18n="p.dashboard.c">Dashboard</span></a></div><div class="nav__item nav__item--f"><a class="nav__link" href="projects.html#hub"><span data-i18n="p.hub.c">Hub</span></a></div>
+      <div class="nav__item"><a class="nav__link" href="about.html"><span data-i18n="nav.about">About</span></a></div>
     </nav>
     <div class="nav__actions">
       <div class="langs" role="group" aria-label="Language" data-i18n-aria="aria.lang">
@@ -186,366 +40,104 @@
         <button type="button" data-lang="es" aria-pressed="false">ES</button>
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
       </div>
-      <a class="btn btn--primary" href="mailto:sergilm8303@gmail.com" data-i18n="cta">Email me</a>
+      <a class="btn btn--primary" href="mailto:sergilm8303@gmail.com"><span data-i18n="cta">Email me</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
 </header>
-
 <main id="top">
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__c">
-        <a class="pill" href="#about"><span data-i18n="hero.pill">Balaguer, Lleida</span><span class="muted" data-i18n="hero.pill2">On-site, hybrid or remote</span></a>
-        <h1 id="hero-h" data-i18n="hero.h1">AI automation and data tools</h1>
-        <p class="hero__lead" data-i18n="hero.lead">I build systems that do real work with Claude Code, Google Sheets and Python. My Operations Hub runs 38 services and passes 69 tests.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="mailto:sergilm8303@gmail.com"><span data-i18n="cta">Email me</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#hub" data-i18n="hero.cta2">See the projects</a>
-        </div>
-      </div>
-      <div class="hero__window" role="img" aria-label="The Operations Hub building this portfolio: briefing and copy done, the build running its checks" data-i18n-aria="aria.win">
-        <div class="ly-piece" aria-hidden="true">
-          <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
-            <div class="ui-pipe__head">
-              <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
-              <span class="ui-pipe__repo">hub</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">landing-page</code>
-              <span class="ui-spacer"></span>
-              <span class="ui-pipe__total"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.5" r="5.5"/><path d="M8 5.5v3l2 1.25M6.5 1.75h3"/></svg><span data-pipe-total>14m 05s</span></span>
-              <span class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Approved">Running</span>
-            </div>
-            <div class="ui-pipe__commit">
-              <span class="ui-avatar" data-tone="4">SL</span>
-              <span class="ui-pipe__msg">Portfolio, sergg34</span>
-              <code class="ui-pipe__sha">v1</code>
-              <button class="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabindex="-1" data-pipe-btn data-done="Deliver">Pause</button>
-            </div>
-            <ol class="ui-pipe__steps">
-              <li class="ui-pipe__step is-done" data-step="brief"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/claude-code.svg" alt=""></span><span class="ui-pipe__nm">Briefing</span></span><code class="ui-pipe__cmd">06_docs/brief.md</code><span class="ui-pipe__time" data-time>33s</span><span class="ui-pipe__bar"><i></i></span></li>
-              <li class="ui-pipe__step is-done" data-step="copy"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/claude-code.svg" alt=""></span><span class="ui-pipe__nm">Copy</span></span><code class="ui-pipe__cmd">copy.md</code><span class="ui-pipe__time" data-time>2m 07s</span><span class="ui-pipe__bar"><i></i></span></li>
-              <li class="ui-pipe__step is-run" data-step="build" style="--k:0.6"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/typescript.svg" alt=""></span><span class="ui-pipe__nm">Build</span></span><code class="ui-pipe__cmd">03_src/site/index.html</code><span class="ui-pipe__time" data-time="5m 40s">3m 12s</span><span class="ui-pipe__bar"><i></i></span></li>
-              <li class="ui-pipe__step" data-step="checks"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/playwright.svg" alt=""></span><span class="ui-pipe__nm">Checks</span></span><code class="ui-pipe__cmd">axe · lighthouse</code><span class="ui-pipe__time" data-time="48s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
-              <li class="ui-pipe__step" data-step="deliver"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/nextjs.svg" alt=""></span><span class="ui-pipe__nm">Delivery</span></span><code class="ui-pipe__cmd">05_deliverables/v1</code><span class="ui-pipe__time" data-time="6s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
-            </ol>
-            <div class="ui-pipe__log" aria-hidden="true">
-              <span class="ui-pipe__line" data-step="brief"><b>$</b>claude -p "Extract the brief"</span>
-              <span class="ui-pipe__line" data-step="brief">sections: goal, audience, offer, CTA</span>
-              <span class="ui-pipe__line" data-step="copy"><b>$</b>claude -p "Write the copy in CA, ES, EN"</span>
-              <span class="ui-pipe__line" data-step="copy">approved by Sergi</span>
-              <span class="ui-pipe__line is-on" data-step="build"><b>$</b>html-validate index.html</span>
-              <span class="ui-pipe__line is-on" data-step="build">0 errors, 0 warnings</span>
-              <span class="ui-pipe__line" data-step="checks"><b>$</b>lighthouse --form-factor=mobile</span>
-              <span class="ui-pipe__line" data-step="checks">performance 97, accessibility 100</span>
-              <span class="ui-pipe__line" data-step="deliver"><b>$</b>hub deliver --freeze v1</span>
-              <span class="ui-pipe__line" data-step="deliver">10 files frozen</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section" id="hub" aria-labelledby="hub-h">
-    <div class="wrap">
-      <div class="grid grid--top">
-        <h2 id="hub-h" class="span-5" data-i18n="hub.h2">Operations Hub, a desk for client work</h2>
-        <div class="span-6 start-7 stack-4">
-          <p class="muted" data-i18n="hub.p">A local app that runs a digital services business with Claude Code. Each job goes through phases, real checks and my approval before a versioned delivery. The repository is private.</p>
-          <a class="link" href="#parts" data-i18n="hub.link">See the 6 checks</a>
-        </div>
-      </div>
-      <div class="ui app fill" role="img" aria-label="The Hub's service catalogue beside the checks of a landing page run" data-i18n-aria="aria.app" data-ui-pause-host>
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-ui-still data-open="Ready" data-work="Running" data-done="Delivered">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">Hub <i>/</i> <b>Services</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Services<em>38</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Runs<em>1</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Approvals</span>
-                <span class="ui-win__label">Areas</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Web</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Data</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>Service</span><span>Area</span><span>Status</span><span>Phases</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">LP</span><span class="ui-win__who">Landing page</span><span class="ui-win__sub">Web · 4 phases</span><span class="ui-win__st" data-st>Running</span><span class="ui-win__age">4</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">DB</span><span class="ui-win__who">Dashboards</span><span class="ui-win__sub">Data · charts and KPIs</span><span class="ui-win__st" data-st>Ready</span><span class="ui-win__age">3</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">DC</span><span class="ui-win__who">Data cleaning</span><span class="ui-win__sub">Data · CSV and Excel</span><span class="ui-win__st" data-st>Ready</span><span class="ui-win__age">3</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">PA</span><span class="ui-win__who">Process automation</span><span class="ui-win__sub">Automation · scripts</span><span class="ui-win__st" data-st>Ready</span><span class="ui-win__age">4</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">WH</span><span class="ui-win__who">Webhooks</span><span class="ui-win__sub">Integrations · APIs</span><span class="ui-win__st" data-st>Ready</span><span class="ui-win__age">3</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">SQ</span><span class="ui-win__who">SQL</span><span class="ui-win__sub">Data · queries</span><span class="ui-win__st" data-st>Ready</span><span class="ui-win__age">2</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">CB</span><span class="ui-win__who">Chatbots</span><span class="ui-win__sub">Integrations · support</span><span class="ui-win__st" data-st>Ready</span><span class="ui-win__age">4</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">SE</span><span class="ui-win__who">SEO</span><span class="ui-win__sub">Marketing · audits</span><span class="ui-win__st" data-st>Ready</span><span class="ui-win__age">3</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">TS</span><span class="ui-win__who">Testing</span><span class="ui-win__sub">Quality · Playwright</span><span class="ui-win__st" data-st>Ready</span><span class="ui-win__age">2</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">SC</span><span class="ui-win__who">Security</span><span class="ui-win__sub">Quality · headers</span><span class="ui-win__st" data-st>Ready</span><span class="ui-win__age">2</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="app__pane app__pane--open" data-ui-loop>
-          <div class="ui ui-panel ui-term" data-ui="terminal-run">
-            <div class="ui-term__head">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-term__title">hub/qa</span>
-              <span class="ui-meta">web/landing-page</span>
-              <span class="ui-spacer"></span>
-              <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>phase 3</span>
-            </div>
-            <div class="ui-term__screen" data-term-screen>
-              <div class="ui-term__track" data-term-track>
-                <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">hub/</span>portfolio</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>hub verify index.html</span></div>
-                <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>6 of 6 checks</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">html_valid</span><span class="ui-term__n">0 errors</span><span class="ui-term__t">1.1s</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">playwright</span><span class="ui-term__n">no console errors</span><span class="ui-term__t">3.4s</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">screenshots 375 768 1280</span><span class="ui-term__n">3 shots</span><span class="ui-term__t">2.2s</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">axe</span><span class="ui-term__n">0 issues</span><span class="ui-term__t">1.8s</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">lighthouse</span><span class="ui-term__n">97 100 100 100</span><span class="ui-term__t">9.6s</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">llm_review</span><span class="ui-term__n">approved</span><span class="ui-term__t">31s</span></div>
-                <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
-                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Checks</span><span class="ui-term__val">6 passed</span><span class="ui-term__dim">(6)</span></div>
-                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Phase</span><span class="ui-term__val">ready for approval</span></div>
-                <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Done</b><span class="ui-term__dim">in 49.1s</span></div>
-                <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">hub/</span>portfolio</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+<section class="hero-s" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <h1 id="hero-h" data-i18n="hero.h1">Junior data and automation analyst</h1>
+    <p class="hero-s__lead" data-i18n="hero.lead">I build automations with Claude, Python and Excel that take repetitive work off a business, and I check every result against data. Below: 15 projects, 9 of them full cases with a demo on fictional data.</p>
+    <ul class="facts" aria-label="Key facts" data-i18n-aria="aria.facts"><li><span data-i18n="hero.f1">Available now</span></li><li><span data-i18n="hero.f2">Balaguer (Lleida): on-site, hybrid or remote</span></li><li><span data-i18n="hero.f3">Digital Design degree (UdL) and IBM Data Analyst certificate</span></li><li><span data-i18n="hero.f4">Catalan and Spanish native, English C1</span></li><li><span data-i18n="hero.f5">Excel, Power BI, Python, SQL, Google Sheets and Claude</span></li></ul>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="mailto:sergilm8303@gmail.com"><span data-i18n="cta">Email me</span></a>
+      <a class="btn btn--secondary" href="#projects"><span data-i18n="see">See the projects</span></a>
+      <a class="btn btn--secondary" href="cv-en.pdf" data-cv><span data-i18n="cv">CV (PDF)</span></a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="parts" aria-labelledby="parts-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="parts-h"><span data-i18n="parts.h2">Inside the Hub.</span> <span class="muted" data-i18n="parts.h2b">38 services, each one a folder of YAML.</span></h2>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-4 m-nolift">
-          <h3 data-i18n="parts.c1.h">6 checks on every task</h3>
-          <p data-i18n="parts.c1.p">A task moves on only when HTML, accessibility, speed and a second review all pass.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:36px" data-ui-loop>
-              <div class="ui ui-panel ui-checks" data-ui="checklist">
-                <div class="ui-checks__head"><div class="ui-title">Landing page checks</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 6</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.66"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Valid HTML</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Playwright, no console errors</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">axe, 0 issues</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">No sideways scroll at 375</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Lighthouse 90 or more</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Review by a second session</span></li>
-                </ul>
-              </div>
-            </div></div>
+<section class="sec" id="projects" aria-labelledby="proj-h">
+  <div class="wrap">
+    <h2 id="proj-h"><span data-i18n="home.h2">Projects</span> <span class="muted" data-i18n="home.h2b">Four in detail, the rest in one line each.</span></h2>
+    <div class="grid home-proj">
+      <div class="feat span-8"><article class="fcard">
+          <div class="fcard__media"><div class="anim-box"><video class="anim" muted loop playsinline preload="none" poster="work/emails/poster.jpg" width="1280" height="764" data-auto><source src="work/emails/demo.mp4" type="video/mp4"></video><button class="anim__btn" type="button" aria-label="Pause the animation" data-pause><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button></div></div>
+          <div class="fcard__body">
+            <p class="t-label muted"><span data-i18n="tipo.auto">Automation</span> · <span data-i18n="demo">Demo · fictional data</span></p>
+            <h3><a class="fcard__link" href="projects.html#emails"><span data-i18n="p.emails.t">Order emails, logged on their own</span></a></h3>
+            <p class="muted"><span data-i18n="p.emails.l">Order emails are sorted, logged in Excel, and anything urgent sends a Telegram alert.</span></p>
           </div>
-        </article>
-        <article class="card card--row card--open span-4 m-nolift">
-          <h3 data-i18n="parts.c2.h">Claude Code Skills per run</h3>
-          <p data-i18n="parts.c2.p">Skills fill named slots, and each one is turned on for a single run with one click.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:36px">
-              <div class="ui ui-panel ui-toggles" data-ui="toggles" data-ui-still>
-                <div class="ui-head">
-                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
-                  <div class="ui-title">Skills for this run</div><span class="ui-spacer"></span><div class="ui-meta" data-tg-count>3 of 4 on</div>
-                </div>
-                <ul class="ui-toggles__list">
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">brand.style</span><span class="ui-tg__sub">Colours and type from the logo</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="brand.style" tabindex="-1"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">copy.write</span><span class="ui-tg__sub">Copy in three languages</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="copy.write" tabindex="-1"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">qa.review</span><span class="ui-tg__sub">A second session reads it</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="qa.review" tabindex="-1"><i></i></button></li>
-                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">seo.local</span><span class="ui-tg__sub">Off for a portfolio</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="seo.local" tabindex="-1"><i></i></button></li>
-                </ul>
-              </div>
-            </div></div>
+        </article><article class="fcard">
+          <div class="fcard__media"><div class="anim-box"><video class="anim" muted loop playsinline preload="none" poster="work/asistente/poster.jpg" width="1100" height="820" data-auto><source src="work/asistente/demo.mp4" type="video/mp4"></video><button class="anim__btn" type="button" aria-label="Pause the animation" data-pause><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button></div></div>
+          <div class="fcard__body">
+            <p class="t-label muted"><span data-i18n="tipo.auto">Automation</span> · <span data-i18n="demo">Demo · fictional data</span></p>
+            <h3><a class="fcard__link" href="projects.html#asistente"><span data-i18n="p.asistente.t">Office assistant that cites its sources</span></a></h3>
+            <p class="muted"><span data-i18n="p.asistente.l">A chat that answers a professional association&#x27;s questions from its own documents and shows where each answer comes from.</span></p>
           </div>
-        </article>
-        <article class="card card--row card--open span-4 m-nolift">
-          <h3 data-i18n="parts.c3.h">Frozen versions, v1 and v2</h3>
-          <p data-i18n="parts.c3.p">Approved work becomes a version, v1 then v2, that nobody can change afterwards.</p>
-          <div class="panel">
-            <div class="stage"><div class="wide" style="--w:420px;--ax:24px;--ay:36px">
-              <div class="ui ui-files" data-ui="files" data-ui-still data-reading="Freezing {n} of {total}">
-                <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>v1 frozen, 4 files</span></div>
-                <ul class="ui-files__grid">
-                  <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5M9 18.5h4"/></svg></span><span class="ui-file__name">index.html</span><span class="ui-file__kind">HTML</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/ui/icons/md.svg" alt=""></span><span class="ui-file__name">PUBLICAR.md</span><span class="ui-file__kind">Markdown</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/ui/icons/md.svg" alt=""></span><span class="ui-file__name">informe-calidad.md</span><span class="ui-file__kind">Markdown</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                  <li class="ui-file is-done"><span class="ui-file__icon"><img src="assets/icons/typescript.svg" alt=""></span><span class="ui-file__name">assets/icons</span><span class="ui-file__kind">7 SVG</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-                </ul>
-              </div>
-            </div></div>
+        </article><article class="fcard">
+          <div class="fcard__media"><figure class="chart" data-chart='{"semanas": ["7/9", "14/9", "21/9", "28/9", "5/10", "12/10", "19/10", "26/10", "2/11", "9/11", "16/11", "23/11"], "serie": {"CNC-01": [1.22, 1.18, 1.26, 1.24, 1.25, 1.13, 1.2, 1.3, 1.34, 1.32, 1.3, 1.38], "CNC-02": [1.58, 1.47, 1.53, 1.55, 1.43, 1.58, 1.51, 1.5, 1.6, 1.53, 1.49, 1.51], "CNC-03": [1.34, 1.42, 1.44, 1.36, 1.38, 2.15, 3.3, 4.4, 5.43, 2.35, 1.43, 1.5], "CNC-04": [1.66, 1.76, 1.73, 1.55, 1.7, 1.74, 1.87, 1.71, 1.67, 1.57, 1.66, 1.58], "PRENSA-01": [1.01, 1.08, 1.09, 1.16, 1.07, 1.04, 1.08, 1.16, 1.18, 0.94, 1.14, 1.06]}, "x": [40.0, 88.2, 136.4, 184.5, 232.7, 280.9, 329.1, 377.3, 425.5, 473.6, 521.8, 570.0]}'><figcaption class="chart__head"><span data-i18n="chart.h">% defective parts per week</span><span class="chart__key"><i class="k-key"></i>CNC-03<i class="k-other"></i><span data-i18n="chart.others">Other 4 machines</span></span></figcaption><svg viewBox="0 0 640 300" role="img" aria-label="Weekly % of defective parts per machine. CNC-03 rises from mid-October to 5.4 % and drops back after maintenance in November; the other machines stay around 1 %." data-i18n-aria="chart.alt"><line x1="40" x2="570" y1="270.0" y2="270.0" class="ch-grid"/><text x="32" y="274.0" text-anchor="end" class="ch-ax">0 %</text><line x1="40" x2="570" y1="184.7" y2="184.7" class="ch-grid"/><text x="32" y="188.7" text-anchor="end" class="ch-ax">2 %</text><line x1="40" x2="570" y1="99.3" y2="99.3" class="ch-grid"/><text x="32" y="103.3" text-anchor="end" class="ch-ax">4 %</text><line x1="40" x2="570" y1="14.0" y2="14.0" class="ch-grid"/><text x="32" y="18.0" text-anchor="end" class="ch-ax">6 %</text><text x="40.0" y="292" text-anchor="middle" class="ch-ax">7/9</text><text x="136.4" y="292" text-anchor="middle" class="ch-ax">21/9</text><text x="232.7" y="292" text-anchor="middle" class="ch-ax">5/10</text><text x="329.1" y="292" text-anchor="middle" class="ch-ax">19/10</text><text x="425.5" y="292" text-anchor="middle" class="ch-ax">2/11</text><text x="521.8" y="292" text-anchor="middle" class="ch-ax">16/11</text><polyline points="40.0,217.9 88.2,219.7 136.4,216.2 184.5,217.1 232.7,216.7 280.9,221.8 329.1,218.8 377.3,214.5 425.5,212.8 473.6,213.7 521.8,214.5 570.0,211.1" class="ch-other"/><polyline points="40.0,202.6 88.2,207.3 136.4,204.7 184.5,203.9 232.7,209.0 280.9,202.6 329.1,205.6 377.3,206.0 425.5,201.7 473.6,204.7 521.8,206.4 570.0,205.6" class="ch-other"/><polyline points="40.0,199.2 88.2,194.9 136.4,196.2 184.5,203.9 232.7,197.5 280.9,195.8 329.1,190.2 377.3,197.0 425.5,198.7 473.6,203.0 521.8,199.2 570.0,202.6" class="ch-other"/><polyline points="40.0,226.9 88.2,223.9 136.4,223.5 184.5,220.5 232.7,224.3 280.9,225.6 329.1,223.9 377.3,220.5 425.5,219.7 473.6,229.9 521.8,221.4 570.0,224.8" class="ch-other"/><polyline points="40.0,212.8 88.2,209.4 136.4,208.6 184.5,212.0 232.7,211.1 280.9,178.3 329.1,129.2 377.3,82.3 425.5,38.3 473.6,169.7 521.8,209.0 570.0,206.0" class="ch-key"/><text x="578.0" y="210.0" class="ch-lab">CNC-03</text><line x1="0" x2="0" y1="14" y2="270" class="ch-cross" style="display:none"/></svg><div class="chart__tip" hidden></div></figure></div>
+          <div class="fcard__body">
+            <p class="t-label muted"><span data-i18n="tipo.datos">Data</span> · <span data-i18n="demo">Demo · fictional data</span></p>
+            <h3><a class="fcard__link" href="projects.html#dashboard"><span data-i18n="p.dashboard.t">Production and quality dashboard</span></a></h3>
+            <p class="muted"><span data-i18n="p.dashboard.l">Cleans a plant&#x27;s production sheets and shows each week which machine and shift fail most.</span></p>
           </div>
-        </article>
-      </div>
+        </article><article class="fcard">
+          <div class="fcard__media"><div class="anim-box"><video class="anim" muted loop playsinline preload="none" poster="work/hub/poster.jpg" width="1280" height="542" data-auto><source src="work/hub/demo.mp4" type="video/mp4"></video><button class="anim__btn" type="button" aria-label="Pause the animation" data-pause><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button></div></div>
+          <div class="fcard__body">
+            <p class="t-label muted"><span data-i18n="tipo.auto">Automation</span> · <span data-i18n="propio">Own project</span></p>
+            <h3><a class="fcard__link" href="projects.html#hub"><span data-i18n="p.hub.t">Operations Hub</span></a></h3>
+            <p class="muted"><span data-i18n="p.hub.l">My own app to run web and data jobs in phases with Claude Code, with automatic checks before anything goes out.</span></p>
+          </div>
+        </article></div>
+      <aside class="others span-4" aria-labelledby="more-h">
+        <h3 id="more-h" data-i18n="home.more">More projects</h3>
+        <ul><li><a href="projects.html#jobhunter"><span data-i18n="p.jobhunter.t">JobHunter AI</span></a><p><span data-i18n="p.jobhunter.l">Job search across 4 boards, with offers scored by Claude and a CV that cannot overstate.</span></p></li><li><a href="projects.html#facturas"><span data-i18n="p.facturas.t">Invoice extractor: from PDF to Excel</span></a><p><span data-i18n="p.facturas.l">Turns PDF invoices into an Excel sheet and flags the ones that do not add up.</span></p></li><li><a href="projects.html#precios"><span data-i18n="p.precios.t">Price monitor with alerts</span></a><p><span data-i18n="p.precios.l">Watches competitors&#x27; prices every day and sends a Telegram alert when they drop.</span></p></li><li><a href="projects.html#shorts"><span data-i18n="p.shorts.t">Shorts Agent</span></a><p><span data-i18n="p.shorts.l">Turns a script into a short video on my own machine: Kokoro voice, Whisper captions, Remotion render.</span></p></li><li><a href="projects.html#analisis"><span data-i18n="p.analisis.t">Sales analysis of a stationery shop, start to finish</span></a><p><span data-i18n="p.analisis.l">From a messy till export to 3 conclusions for management, in a Python notebook.</span></p></li><li><a href="projects.html#excel"><span data-i18n="p.excel.t">Order-tracking Excel with alerts</span></a><p><span data-i18n="p.excel.l">An order spreadsheet that flags what is late on its own and sums up the day on one sheet.</span></p></li><li><a href="projects.html#inversion"><span data-i18n="p.inversion.t">Investment model in Google Sheets</span></a><p><span data-i18n="p.inversion.l">A model that runs every morning with Apps Script and tests whether its results are more than luck.</span></p></li><li><a href="projects.html#papertrading"><span data-i18n="p.papertrading.t">Paper-trading agent</span></a><p><span data-i18n="p.papertrading.l">Trades on paper only, behind a risk engine that sizes and blocks every order.</span></p></li><li><a href="projects.html#spot"><span data-i18n="p.spot.t">An AI-made ad for an ice cream shop</span></a><p><span data-i18n="p.spot.l">A 10-second ad for an ice cream shop, made with AI in 30 minutes and with no shoot.</span></p></li><li><a href="projects.html#ruta"><span data-i18n="p.ruta.t">Sales route app · proof of concept</span></a><p><span data-i18n="p.ruta.l">A map for a sales rep to plan and log visits on foot.</span></p></li><li><a href="projects.html#propscout"><span data-i18n="p.propscout.t">PropScout</span></a><p><span data-i18n="p.propscout.l">A property search tool, public on GitHub.</span></p></li></ul>
+        <a class="btn btn--secondary" href="projects.html"><span data-i18n="home.all">See all projects by type</span></a>
+      </aside>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section statement" id="judgement" data-moment="letters-assemble" aria-labelledby="judgement-h">
-    <div class="wrap">
-      <h2 class="mo-la__type" id="judgement-h" data-i18n="mo.h2">Automation with judgement</h2>
-      <p class="mo-la__sub" data-i18n="mo.sub">I check every result against data before I trust it, the model's and my own. The next section shows what that looks like on a spreadsheet.</p>
+<section class="sec" id="education" aria-labelledby="edu-h">
+  <div class="wrap grid">
+    <h2 id="edu-h" class="span-4" data-i18n="edu.h2">Education</h2>
+    <div class="span-7 start-6">
+      <ul class="cv">
+        <li><b data-i18n="edu.1">Degree in Digital Design and Creative Technologies, UdL</b><span data-i18n="edu.1d">2022 to 2025</span></li>
+        <li><b data-i18n="edu.2">IBM Data Analyst Professional Certificate</b><span data-i18n="edu.2d">Completed, 2026</span></li>
+        <li><b data-i18n="edu.3">Catalan and Spanish native, English C1</b><span data-i18n="edu.3d">Languages</span></li>
+      </ul>
+      <p class="more"><a class="tlink" href="about.html"><span data-i18n="edu.link">More about me</span></a></p>
     </div>
-  </section>
-
-  <section class="section ground-inverse g2m" id="sheet" aria-labelledby="sheet-h">
-    <div class="wrap grid grid--top">
-        <div class="span-6 stack-5">
-          <h2 id="sheet-h" data-i18n="sheet.h2">An investment model in Google Sheets that runs every morning</h2>
-          <p data-i18n="sheet.p1">At 8:00 Apps Script pulls live market prices through an API, compares them with a fair-value benchmark and opens a position only when the expected return is 2% or more. Position size follows a quarter-Kelly rule, on simulated capital.</p>
-          <p data-i18n="sheet.p2">44 closed positions returned +9.28 units against +0.93 expected. A z-score of 1.77 is below the 2 that significance needs, so I treat the excess as noise until the sample grows.</p>
-        </div>
-        <div class="frame span-6 start-7" data-visual>
-          <div class="ui ui-panel ui-dash" role="img" aria-label="The model's dashboard: 44 closed positions, 27 units of simulated capital deployed, a return of plus 9.28 units against plus 0.93 expected, z score 1.77 against the 2 needed" data-i18n-aria="aria.dash">
-            <div class="ui-dash__head" aria-hidden="true"><img src="assets/icons/google-sheets.svg" alt=""><b>DASHBOARD</b><span>19 Nov to 4 Dec 2026</span></div>
-            <div class="ui-dash__kpis" aria-hidden="true">
-              <div class="ui-dash__kpi"><b>44</b><span data-i18n="dash.k1">closed positions</span></div>
-              <div class="ui-dash__kpi"><b>27 u</b><span data-i18n="dash.k2">simulated capital deployed</span></div>
-              <div class="ui-dash__kpi is-key"><b data-i18n="dash.v3">+9.28 u</b><span data-i18n="dash.k3">return</span></div>
-              <div class="ui-dash__kpi"><b data-i18n="dash.v4">+0.93 u</b><span data-i18n="dash.k4">expected by the model</span></div>
-            </div>
-            <div class="ui-dash__z" aria-hidden="true">
-              <div class="ui-dash__zlabel"><span data-i18n="dash.z">Significance test, z</span><b data-i18n="dash.zv">1.77</b></div>
-              <div class="ui-dash__track"><i></i><s></s></div>
-              <div class="ui-dash__scale"><span>0</span><span data-i18n="dash.z2">2 needed</span><span>3</span></div>
-            </div>
-          </div>
-        </div>
-    </div>
-  </section>
-
-  <section class="section" id="jobhunter" aria-labelledby="jh-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="jh-h"><span data-i18n="jh.h2">JobHunter AI in 3 steps.</span> <span class="muted" data-i18n="jh.h2b">Python, FastAPI and SQLite, with 46 tests.</span></h2>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-4 m-nolift">
-          <span class="step-num">1</span>
-          <h3 data-i18n="jh.c1.h">Offers from 4 job boards</h3>
-          <p data-i18n="jh.c1.p">From LinkedIn, InfoJobs, Adzuna and Remotive, with duplicates removed before anything else.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:36px">
-              <div class="ui ui-panel ui-search" data-ui="search" data-ui-still>
-                <div class="ui-search__field"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-search__q"><span data-search-q>data analyst lleida</span><i class="ui-search__caret"></i></span><kbd class="ui-search__kbd">Ctrl K</kbd></div>
-                <div class="ui-search__group">Offers</div>
-                <ul class="ui-search__list" data-search-list>
-                  <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Junior <b>data analyst</b>, <b>Lleida</b></span><span class="ui-search__m">InfoJobs</span></li>
-                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t"><b>Data analyst</b>, remote EU</span><span class="ui-search__m">Remotive</span></li>
-                  <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">Automation and <b>data</b>, hybrid</span><span class="ui-search__m">LinkedIn</span></li>
-                </ul>
-                <div class="ui-search__foot"><span>3 new today</span><span>2 duplicates removed</span></div>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open span-4 m-nolift">
-          <span class="step-num">2</span>
-          <h3 data-i18n="jh.c2.h">3 scores per offer</h3>
-          <p data-i18n="jh.c2.p">A rule filter goes first, then Claude reads each offer and a fixed formula gives three scores.</p>
-          <div class="panel">
-            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:36px">
-              <div class="ui ui-panel ui-checks" data-ui="checklist" data-ui-still>
-                <div class="ui-checks__head"><div class="ui-title">Junior data analyst</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 4</div></div>
-                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.75"></i></div>
-                <ul class="ui-checks__list">
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Level: junior</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">27 km from Balaguer</span></li>
-                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">JSON checked by schema</span></li>
-                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Three scores by formula</span></li>
-                </ul>
-              </div>
-            </div></div>
-          </div>
-        </article>
-        <article class="card card--row card--open span-4 m-nolift">
-          <span class="step-num">3</span>
-          <h3 data-i18n="jh.c3.h">A CV with 0 invented lines</h3>
-          <p data-i18n="jh.c3.p">A guard stops any CV line that claims something the profile does not say.</p>
-          <div class="panel">
-            <div class="stage"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:36px" data-ui-loop>
-              <div class="ui ui-panel ui-term" data-ui="terminal-run">
-                <div class="ui-term__head"><span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ui-term__title">jobhunter</span><span class="ui-meta">pwsh</span><span class="ui-spacer"></span></div>
-                <div class="ui-term__screen" data-term-screen>
-                  <div class="ui-term__track" data-term-track>
-                    <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/jobhunter</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>pytest</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test_criba.py</span><span class="ui-term__n">14 tests</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test_documentos.py</span><span class="ui-term__n">17 tests</span></div>
-                    <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">test_fuentes.py</span><span class="ui-term__n">15 tests</span></div>
-                    <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>46 passed</b></div>
-                  </div>
-                </div>
-              </div>
-            </div></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="more" aria-labelledby="more-h">
-    <div class="wrap grid grid--top">
-        <div class="span-6 stack-5">
-          <h2 id="more-h" data-i18n="more.h2">3 more projects</h2>
-          <ul class="cv">
-            <li><b>Shorts Agent</b><span data-i18n="more.1t">Video</span><p data-i18n="more.1">Turns a script into a short video on my own machine: Kokoro voice, Whisper captions, Remotion render.</p></li>
-            <li><b data-i18n="more.2n">Paper-trading agent</b><span data-i18n="more.2t">Finance</span><p data-i18n="more.2">Trades on paper only, behind a risk engine that sizes and blocks every order.</p></li>
-            <li><b>PropScout</b><span data-i18n="more.3t">Real estate</span><p><span data-i18n="more.3">A property search tool, public on GitHub.</span> <a class="link" href="https://github.com/sergg34/propscout" data-i18n="more.3l">Read the PropScout code</a></p></li>
-          </ul>
-        </div>
-        <div class="frame frame--split span-6 start-7" data-visual>
-          <div class="dg" data-diagram><script type="application/json">{"layout": "lanes", "alt": "Shorts Agent: one script becomes a voice track, captions and a render, then one short video.", "curve": "curve", "input": {"label": "Script", "icon": "md", "kindCompact": "pill"}, "core": {"label": "Shorts Agent", "icon": "ui:cpu"}, "lanes": [{"label": "Voice", "icon": "ui:mic", "sub": "Kokoro", "kindCompact": "pill"}, {"label": "Captions", "icon": "ui:captions", "sub": "Whisper", "kindCompact": "pill"}, {"label": "Render", "icon": "ui:film", "sub": "Remotion", "kindCompact": "pill"}], "output": {"label": "Video", "icon": "ui:play", "done": true, "kindCompact": "pill"}}</script></div>
-        </div>
-    </div>
-  </section>
-
-  <section class="section g2m" id="about" aria-labelledby="about-h">
-    <div class="wrap grid grid--top">
-        <div class="span-6 stack-5">
-          <h2 id="about-h"><span data-i18n="about.h2">About me.</span> <span class="muted" data-i18n="about.h2b">A digital designer who builds automation.</span></h2>
-          <ul class="cv">
-            <li><b data-i18n="about.1">Digital designer, events and documentation, Col·legi Oficial de Metges de Lleida</b><span data-i18n="about.1d">Jan to Jun 2025</span></li>
-            <li><b data-i18n="about.2">Degree in Digital Design and Creative Technologies, UdL</b><span>2022 to 2025</span></li>
-            <li><b data-i18n="about.3">IBM Data Analyst Professional Certificate</b><span data-i18n="about.3d">Completed, 2026</span></li>
-            <li><b data-i18n="about.4">Catalan and Spanish native, English C1</b><span data-i18n="about.4d">Languages</span></li>
-          </ul>
-          <a class="link" href="cv-en.pdf" data-cv data-i18n="cv.link">Download my CV (PDF)</a>
-        </div>
-        <div class="frame frame--split span-6 start-7" data-visual>
-          <div class="dg" data-diagram><script type="application/json">{"layout": "hub", "alt": "The tools I build with: Claude Code, Python, TypeScript, Next.js, FastAPI, Google Sheets and Playwright.", "center": {"label": "Sergi", "icon": "ui:bot"}, "spokes": [{"label": "Claude Code", "icon": "claude"}, {"label": "Python", "icon": "python"}, {"label": "TypeScript", "icon": "typescript"}, {"label": "Next.js", "icon": "nextjs"}, {"label": "FastAPI", "icon": "fastapi"}, {"label": "Google Sheets", "icon": "google-sheets"}, {"label": "Playwright", "icon": "playwright"}]}</script></div>
-        </div>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
-
-<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h" data-i18n="close.h2">Hiring for AI automation or data?</h2>
         <p data-i18n="close.p">I reply within two working days. On-site in Lleida, hybrid or remote.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="mailto:sergilm8303@gmail.com"><span data-i18n="cta">Email me</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="mailto:sergilm8303@gmail.com"><span data-i18n="cta">Email me</span></a>
+        <a class="btn btn--secondary" href="cv-en.pdf" data-cv><span data-i18n="cv">CV (PDF)</span></a>
+      </div>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Sergi López</a>
-          <p class="footer__lede" data-i18n="foot.lede">AI automation and data tools, from Balaguer, Lleida.</p>
+          <a class="nav__logo" href="index.html"><span class="mark" data-mark="ring" aria-hidden="true"></span>Sergi López</a>
+          <p class="footer__lede" data-i18n="foot.lede">Junior data and automation analyst, from Balaguer, Lleida.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3 data-i18n="nav.projects">Projects</h3><ul><li><a href="#hub">Operations Hub</a></li><li><a href="#sheet" data-i18n="nav.sheet">Investment model</a></li><li><a href="#jobhunter">JobHunter AI</a></li></ul></div>
-        <div class="span-2 footer__col"><h3 data-i18n="foot.me">Me</h3><ul><li><a href="#about" data-i18n="nav.about">About</a></li><li><a href="#more" data-i18n="nav.more">Other projects</a></li><li><a href="cv-en.pdf" data-cv data-i18n="cv.short">CV (PDF)</a></li></ul></div>
-        <div class="span-2 footer__col"><h3 data-i18n="foot.find">Profiles</h3><ul><li><a href="https://www.linkedin.com/in/sergilm">LinkedIn</a></li><li><a href="https://github.com/sergg34">GitHub</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3><span data-i18n="nav.projects">Projects</span></h3><ul><li><a href="projects.html#emails"><span data-i18n="p.emails.c">Order emails</span></a></li><li><a href="projects.html#asistente"><span data-i18n="p.asistente.c">Assistant</span></a></li><li><a href="projects.html#dashboard"><span data-i18n="p.dashboard.c">Dashboard</span></a></li><li><a href="projects.html#hub"><span data-i18n="p.hub.c">Hub</span></a></li><li><a href="projects.html"><span data-i18n="nav.all">All projects</span></a></li></ul></div>
+        <div class="span-2 footer__col"><h3><span data-i18n="foot.me">Me</span></h3><ul><li><a href="about.html"><span data-i18n="nav.about">About</span></a></li><li><a href="cv-en.pdf" data-cv><span data-i18n="cv">CV (PDF)</span></a></li></ul></div>
+        <div class="span-2 footer__col"><h3><span data-i18n="foot.find">Profiles</span></h3><ul><li><a href="https://www.linkedin.com/in/sergilm">LinkedIn</a></li><li><a href="https://github.com/sergg34">GitHub</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Sergi López Martínez</span>
@@ -554,92 +146,9 @@
     </div>
   </div>
 </footer>
-
-<script>
-(function () {
-  /* [es, ca]; English is in the markup. Applied before the modules run, so the moment splits the right words. */
-  var T = {
-    'skip': ['Saltar al contenido', 'Salta al contingut'],
-    'aria.main': ['Principal', 'Principal'], 'aria.lang': ['Idioma', 'Idioma'],
-    'aria.win': ['El Operations Hub construyendo este portfolio: briefing, estructura y textos hechos, la construcción pasando sus comprobaciones', "L'Operations Hub construint aquest portfolio: briefing, estructura i textos fets, la construcció passant les comprovacions"],
-    'aria.app': ['El catálogo de servicios del Hub junto a las comprobaciones de una landing page', "El catàleg de serveis del Hub al costat de les comprovacions d'una landing page"],
-    'aria.dash': ['El panel del modelo: 44 posiciones cerradas, 27 unidades de capital simulado invertidas, rendimiento de +9,28 unidades frente a +0,93 esperadas, z de 1,77 frente al 2 necesario', 'El tauler del model: 44 posicions tancades, 27 unitats de capital simulat invertides, rendiment de +9,28 unitats davant +0,93 esperades, z d’1,77 davant el 2 necessari'],
-    'nav.projects': ['Proyectos', 'Projectes'], 'nav.g1': ['Automatización', 'Automatització'], 'nav.g2': ['Datos', 'Dades'],
-    'nav.hub.s': ['Lleva el trabajo de clientes con Claude Code', 'Porta la feina de clients amb Claude Code'],
-    'nav.jh.s': ['Búsqueda de empleo con control de verdad', 'Cerca de feina amb control de veracitat'],
-    'nav.sheet': ['Modelo de inversión', "Model d'inversió"], 'nav.sheet.s': ['Google Sheets y Apps Script', 'Google Sheets i Apps Script'],
-    'nav.more': ['Otros proyectos', 'Altres projectes'], 'nav.more.s': ['Vídeo, trading, inmobiliaria', 'Vídeo, trading, immobiliària'],
-    'nav.data': ['Datos', 'Dades'], 'nav.about': ['Sobre mí', 'Sobre mi'],
-    'cta': ['Escríbeme', "Escriu-me"],
-    'hero.pill': ['Balaguer, Lleida', 'Balaguer, Lleida'], 'hero.pill2': ['Presencial, híbrido o remoto', 'Presencial, híbrid o remot'],
-    'hero.h1': ['Herramientas de automatización con IA y datos', "Eines d'automatització amb IA i dades"],
-    'hero.lead': ['Construyo sistemas que hacen trabajo real con Claude Code, Google Sheets y Python. Mi Operations Hub tiene 38 servicios y pasa 69 tests.', 'Construeixo sistemes que fan feina real amb Claude Code, Google Sheets i Python. El meu Operations Hub té 38 serveis i passa 69 tests.'],
-    'hero.cta2': ['Ver los proyectos', 'Veure els projectes'],
-    'hub.h2': ['Operations Hub, una mesa para el trabajo de clientes', 'Operations Hub, una taula per a la feina de clients'],
-    'hub.p': ['Una aplicación local que lleva un negocio de servicios digitales con Claude Code. Cada trabajo pasa por fases, comprobaciones reales y mi aprobación antes de una entrega versionada. El repositorio es privado.', "Una aplicació local que porta un negoci de serveis digitals amb Claude Code. Cada feina passa per fases, comprovacions reals i la meva aprovació abans d'un lliurament versionat. El repositori és privat."],
-    'hub.link': ['Ver las 6 comprobaciones', 'Veure les 6 comprovacions'],
-    'parts.h2': ['Dentro del Hub.', 'Dins del Hub.'], 'parts.h2b': ['38 servicios, cada uno una carpeta de YAML.', '38 serveis, cadascun una carpeta de YAML.'],
-    'parts.c1.h': ['6 comprobaciones en cada tarea', '6 comprovacions a cada tasca'],
-    'parts.c1.p': ['Una tarea avanza solo cuando pasan el HTML, la accesibilidad, la velocidad y una segunda revisión.', "Una tasca avança només quan passen l'HTML, l'accessibilitat, la velocitat i una segona revisió."],
-    'parts.c2.h': ['Skills de Claude Code por ejecución', 'Skills de Claude Code per execució'],
-    'parts.c2.p': ['Las Skills ocupan huecos con nombre y cada una se activa para una sola ejecución con un clic.', 'Les Skills ocupen buits amb nom i cadascuna s’activa per a una sola execució amb un clic.'],
-    'parts.c3.h': ['Versiones congeladas, v1 y v2', 'Versions congelades, v1 i v2'],
-    'parts.c3.p': ['El trabajo aprobado se convierte en una versión, v1 y luego v2, que nadie puede cambiar después.', 'La feina aprovada es converteix en una versió, v1 i després v2, que ningú pot canviar després.'],
-    'mo.h2': ['Automatizar con criterio', 'Automatitzar amb criteri'],
-    'mo.sub': ['Compruebo cada resultado con datos antes de fiarme de él, el del modelo y el mío. La sección siguiente lo muestra en una hoja de cálculo.', "Comprovo cada resultat amb dades abans de fiar-me'n, el del model i el meu. La secció següent ho mostra en un full de càlcul."],
-    'sheet.h2': ['Un modelo de inversión en Google Sheets que se ejecuta cada mañana', "Un model d'inversió a Google Sheets que s'executa cada matí"],
-    'sheet.p1': ['A las 8:00, Apps Script descarga precios de mercado por API, los compara con un precio de referencia y abre una posición solo cuando la rentabilidad esperada es del 2 % o más. El tamaño de cada posición sigue un cuarto de Kelly, con capital simulado.', 'A les 8:00, Apps Script descarrega preus de mercat per API, els compara amb un preu de referència i obre una posició només quan la rendibilitat esperada és del 2 % o més. La mida de cada posició segueix un quart de Kelly, amb capital simulat.'],
-    'sheet.p2': ['44 posiciones cerradas dieron +9,28 unidades frente a +0,93 esperadas. Una z de 1,77 queda por debajo del 2 que pide la significación, así que trato el exceso como ruido hasta que la muestra crezca.', "44 posicions tancades van donar +9,28 unitats davant +0,93 esperades. Una z d'1,77 queda per sota del 2 que demana la significació, així que tracto l'excés com a soroll fins que la mostra creixi."],
-    'dash.k1': ['posiciones cerradas', 'posicions tancades'], 'dash.k2': ['capital simulado invertido', 'capital simulat invertit'],
-    'dash.v3': ['+9,28 u', '+9,28 u'], 'dash.k3': ['rendimiento', 'rendiment'], 'dash.v4': ['+0,93 u', '+0,93 u'], 'dash.k4': ['esperadas por el modelo', 'esperades pel model'],
-    'dash.z': ['Test de significación, z', 'Test de significació, z'], 'dash.zv': ['1,77', '1,77'], 'dash.z2': ['2 necesario', '2 necessari'],
-    'jh.h2': ['JobHunter AI en 3 pasos.', 'JobHunter AI en 3 passos.'], 'jh.h2b': ['Python, FastAPI y SQLite, con 46 tests.', 'Python, FastAPI i SQLite, amb 46 tests.'],
-    'jh.c1.h': ['Ofertas de 4 portales de empleo', "Ofertes de 4 portals d'ocupació"], 'jh.c1.p': ['De LinkedIn, InfoJobs, Adzuna y Remotive, sin duplicados antes de nada.', 'De LinkedIn, InfoJobs, Adzuna i Remotive, sense duplicats abans de res.'],
-    'jh.c2.h': ['3 puntuaciones por oferta', '3 puntuacions per oferta'], 'jh.c2.p': ['Primero un filtro de reglas, luego Claude lee cada oferta y una fórmula fija da tres puntuaciones.', 'Primer un filtre de regles, després Claude llegeix cada oferta i una fórmula fixa dona tres puntuacions.'],
-    'jh.c3.h': ['Un CV con 0 líneas inventadas', 'Un CV amb 0 línies inventades'], 'jh.c3.p': ['Un guardián frena cualquier línea del CV que afirme algo que el perfil no dice.', 'Un guardià atura qualsevol línia del CV que afirmi una cosa que el perfil no diu.'],
-    'more.h2': ['3 proyectos más', '3 projectes més'],
-    'more.1t': ['Vídeo', 'Vídeo'], 'more.1': ['Convierte un guion en un vídeo corto en mi propio ordenador: voz con Kokoro, subtítulos con Whisper, render con Remotion.', 'Converteix un guió en un vídeo curt al meu propi ordinador: veu amb Kokoro, subtítols amb Whisper, render amb Remotion.'],
-    'more.2n': ['Agente de paper trading', 'Agent de paper trading'], 'more.2t': ['Finanzas', 'Finances'], 'more.2': ['Opera solo en papel, detrás de un motor de riesgo que dimensiona y bloquea cada orden.', 'Opera només en paper, darrere d’un motor de risc que dimensiona i bloqueja cada ordre.'],
-    'more.3t': ['Inmobiliaria', 'Immobiliària'], 'more.3': ['Una herramienta de búsqueda de inmuebles, pública en GitHub.', "Una eina de cerca d'immobles, pública a GitHub."], 'more.3l': ['Leer el código de PropScout', 'Llegir el codi de PropScout'],
-    'cv.link': ['Descargar mi CV (PDF)', 'Descarregar el meu CV (PDF)'], 'cv.short': ['CV (PDF)', 'CV (PDF)'],
-    'about.h2': ['Sobre mí.', 'Sobre mi.'], 'about.h2b': ['Un diseñador digital que construye automatización.', 'Un dissenyador digital que construeix automatització.'],
-    'about.1': ['Diseñador digital y gestor de eventos y documentación, Col·legi Oficial de Metges de Lleida', "Dissenyador digital i gestor d'esdeveniments i documentació, Col·legi Oficial de Metges de Lleida"], 'about.1d': ['Ene a jun 2025', 'Gen a jun 2025'],
-    'about.2': ['Grado en Diseño Digital y Tecnologías Creativas, UdL', 'Grau en Disseny Digital i Tecnologies Creatives, UdL'],
-    'about.3': ['IBM Data Analyst Professional Certificate', 'IBM Data Analyst Professional Certificate'], 'about.3d': ['Completado, 2026', 'Completat, 2026'],
-    'about.4': ['Catalán y castellano nativos, inglés C1', 'Català i castellà nadius, anglès C1'], 'about.4d': ['Idiomas', 'Idiomes'],
-    'close.h2': ['¿Buscas a alguien para IA y datos?', 'Busques algú per a IA i dades?'],
-    'close.p': ['Respondo en dos días laborables. Presencial en Lleida, híbrido o remoto.', 'Responc en dos dies feiners. Presencial a Lleida, híbrid o remot.'],
-    'foot.lede': ['Automatización con IA y datos, desde Balaguer, Lleida.', 'Automatització amb IA i dades, des de Balaguer, Lleida.'],
-    'foot.me': ['Yo', 'Jo'], 'foot.find': ['Perfiles', 'Perfils'],
-    'foot.trade': ['Los nombres y logos de productos son marcas de sus propietarios', 'Els noms i logos de productes són marques dels seus propietaris']
-  };
-  var META = {
-    es: ['Sergi López: herramientas de automatización con IA y datos', 'Portfolio de Sergi López, que construye herramientas de automatización con IA y datos: un hub de operaciones para Claude Code, un modelo de inversión en Google Sheets y un asistente de búsqueda de empleo.'],
-    ca: ['Sergi López: eines d’automatització amb IA i dades', "Portfolio de Sergi López, que construeix eines d'automatització amb IA i dades: un hub d'operacions per a Claude Code, un model d'inversió a Google Sheets i un assistent de cerca de feina."]
-  };
-  // English unless the visitor picked CA or ES (kept in localStorage)
-  var lang = 'en';
-  try { var s = localStorage.getItem('lang'); if (/^(ca|es)$/.test(s)) lang = s; } catch (e) {}
-  if (lang !== 'en') {
-    var ix = lang === 'es' ? 0 : 1;
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(function (el) { var v = T[el.getAttribute('data-i18n')]; if (v) el.textContent = v[ix]; });
-    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { var v = T[el.getAttribute('data-i18n-aria')]; if (v) el.setAttribute('aria-label', v[ix]); });
-    document.title = META[lang][0];
-    document.querySelector('meta[name=description]').setAttribute('content', META[lang][1]);
-  }
-  // the CV in the page's language
-  document.querySelectorAll('[data-cv]').forEach(function (a) { a.href = 'cv-' + lang + '.pdf'; });
-  document.querySelectorAll('.langs button').forEach(function (b) {
-    var l = b.getAttribute('data-lang');
-    b.setAttribute('aria-pressed', String(l === lang));
-    b.addEventListener('click', function () { if (l === lang) return; try { localStorage.setItem('lang', l); } catch (e) {} location.reload(); });
-  });
-})();
-</script>
+<script src="assets/i18n.js"></script>
+<script src="assets/site.js" defer></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>
