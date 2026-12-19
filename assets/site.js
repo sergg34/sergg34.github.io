@@ -25,6 +25,29 @@
     if (io) io.observe(v);
   });
 
+  // galería: al pulsar una miniatura, se ve grande arriba (el original solo se oculta, para no perder sus controles)
+  document.querySelectorAll('.proj__media').forEach(function (box) {
+    var stage = box.querySelector('.stage');
+    if (!stage || !box.querySelector('.thumb')) return;
+    var orig = stage.firstElementChild, big = null;
+    box.querySelectorAll('.thumb').forEach(function (t) {
+      t.addEventListener('click', function () {
+        box.querySelectorAll('.thumb').forEach(function (o) { o.classList.toggle('is-on', o === t); });
+        var v = orig.querySelector ? (orig.matches('video') ? orig : orig.querySelector('video')) : null;
+        if (t.hasAttribute('data-orig')) {
+          if (big) big.hidden = true;
+          orig.hidden = false;
+          if (v && v.hasAttribute('data-auto') && !v.dataset.userPaused) v.play().catch(function () {});
+          return;
+        }
+        if (v) v.pause();
+        if (!big) { big = new Image(); big.className = 'shot'; stage.appendChild(big); }
+        orig.hidden = true; big.hidden = false;
+        big.src = t.dataset.src; big.width = t.dataset.w; big.height = t.dataset.h; big.alt = t.querySelector('img').alt;
+      });
+    });
+  });
+
   // visor de capturas (y de las capturas de Power BI)
   var dlg = document.querySelector('dialog.lb');
   if (dlg) {
