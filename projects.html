@@ -114,7 +114,7 @@
             <dl class="ficha">
               <dt data-i18n="f.problema">The problem</dt><dd data-i18n="p.inversion.p">Telling whether a strategy really works takes data and a significance test, not a good run.</dd>
               <dt data-i18n="f.hice">What I did</dt><dd data-i18n="p.inversion.h">At 8:00, Apps Script pulls live market prices through an API, compares them with a fair-value benchmark and opens a position only when the expected return is 2 % or more. Each position is sized at a quarter Kelly, with simulated capital.</dd>
-              <dt data-i18n="f.resultado">Result</dt><dd data-i18n="p.inversion.r">44 closed positions returned +9.28 units against +0.93 expected. A z-score of 1.77 is below the 2 that significance needs, so I treat the excess as noise until the sample grows.</dd>
+              <dt data-i18n="f.resultado">Result</dt><dd data-i18n="p.inversion.r">82 closed positions returned +17.35 units against +1.84 expected. The z-score is 2.33, above the 2 that significance needs, but with fewer than 300 positions luck still weighs a lot, so it keeps running before I draw conclusions.</dd>
             </dl>
             
           </div>
@@ -173,7 +173,7 @@
             <dl class="ficha">
               <dt data-i18n="f.problema">The problem</dt><dd data-i18n="p.hub.p">Web and data jobs repeat the same phases every time, and nothing should go out unchecked.</dd>
               <dt data-i18n="f.hice">What I did</dt><dd data-i18n="p.hub.h">A local app where each of its 38 services is a folder of YAML. Every job runs through phases with Claude Code. A task moves on only when HTML, accessibility, speed and a second review all pass, and approved work is frozen as v1, v2. The repository is private.</dd>
-              <dt data-i18n="f.resultado">Result</dt><dd data-i18n="p.hub.r">38 services ready to run and 69 tests passing. Nothing is delivered without my approval.</dd>
+              <dt data-i18n="f.resultado">Result</dt><dd data-i18n="p.hub.r">38 services ready to run and 88 tests passing. Nothing is delivered without my approval.</dd>
             </dl>
             
           </div>
